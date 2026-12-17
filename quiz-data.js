@@ -4,7 +4,7 @@
 const EVONSKI_DATA = {
   meta: {
     title: "System & Network Admin — Ch. 3 & 4",
-    subtitle: "150 Questions • 60 Flashcards • 100 Glossary Terms",
+    subtitle: "155 Questions • 60 Flashcards • 100 Glossary Terms",
     sources: [
       "Chapter 3 Providing Services.pdf (114 pages)",
       "Chapter 4 Management Practices.pdf (88 pages)"
@@ -37,12 +37,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which maxim from Limoncelli, Hogan & Chalup opens Chapter 3 Lesson 1 (Service Monitoring)?",
       choices: [
-        "Complexity always improves reliability.",
         "Nothing deserves the name service until it is monitored.",
         "Always wait for users to report outages first.",
-        "Backup speed is more important than restore speed."
+        "Backup speed is more important than restore speed.",
+        "Complexity always improves reliability."
       ],
-      answer: 1,
+      answer: 0,
       explanation: "Ch. 3 Lesson 1 opens with the maxim: 'Nothing deserves the name service until it is monitored.'"
     },
     {
@@ -65,12 +65,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does Historical Monitoring (§22.1.1) differ from Real-Time Monitoring (§22.1.2)?",
       choices: [
-        "Historical monitoring polls at intervals, condenses older data into averages, and supports capacity planning; Real-Time monitoring checks current availability and pushes alerts via traps",
-        "Historical monitoring uses UDP 162 traps exclusively, while Real-Time monitoring only stores yearly graphs",
         "Historical monitoring requires zero disk space, while Real-Time monitoring deletes all logs every 5 minutes",
-        "Historical monitoring replaces customer service, while Real-Time monitoring replaces backups"
+        "Historical monitoring replaces customer service, while Real-Time monitoring replaces backups",
+        "Historical monitoring polls at intervals, condenses older data into averages, and supports capacity planning; Real-Time monitoring checks current availability and pushes alerts via traps",
+        "Historical monitoring uses UDP 162 traps exclusively, while Real-Time monitoring only stores yearly graphs"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Historical monitoring collects and condenses time-series metrics for capacity planning and trends; Real-Time monitoring polls hosts/ports and receives traps to trigger immediate alerts."
     },
     {
@@ -79,12 +79,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In SNMP (Simple Network Management Protocol), which ports are used for Manager-initiated GET/SET polling versus Agent-initiated TRAP alerts?",
       choices: [
-        "UDP 161 for TRAP; UDP 162 for GET/SET",
         "TCP 25 for GET/SET; TCP 587 for TRAP",
         "UDP 161 for GET/SET; UDP 162 for TRAP",
-        "UDP 110 for GET/SET; UDP 143 for TRAP"
+        "UDP 110 for GET/SET; UDP 143 for TRAP",
+        "UDP 161 for TRAP; UDP 162 for GET/SET"
       ],
-      answer: 2,
+      answer: 1,
       explanation: "SNMP uses UDP port 161 for manager-initiated GET/SET requests and UDP port 162 for agent-initiated TRAP push notifications."
     },
     {
@@ -93,12 +93,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the two major security best practices for SNMP highlighted in Lesson 1?",
       choices: [
+        "Run SNMP only on desktop printers without passwords",
         "Use SNMPv3 (authentication & encryption) and never leave the default 'public' community string on production devices",
         "Use SNMPv1 everywhere and share the 'public' string with customers",
-        "Disable OIDs in the MIB and run traps over unencrypted HTTP",
-        "Run SNMP only on desktop printers without passwords"
+        "Disable OIDs in the MIB and run traps over unencrypted HTTP"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "SNMPv3 adds authentication and encryption, and SNMP community strings act like passwords—never leave 'public' enabled in production."
     },
     {
@@ -107,12 +107,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which command checks whether an SMTP port (port 25) is open on `mail.example.edu`?",
       choices: [
-        "ping -c 4 mail.example.edu",
         "nc -zv mail.example.edu 25",
         "snmpget -v2c -c public 10.0.0.1 sysUpTime.0",
-        "df -h mail.example.edu"
+        "df -h mail.example.edu",
+        "ping -c 4 mail.example.edu"
       ],
-      answer: 1,
+      answer: 0,
       explanation: "`nc -zv mail.example.edu 25` tests whether TCP port 25 is open and listening."
     },
     {
@@ -130,12 +130,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the purpose of an Escalation Policy (§22.1.2.3) in service monitoring?",
       choices: [
-        "To automatically format disks after 15 minutes of downtime",
-        "To define a written timeline for escalating unresolved alerts (e.g., on-call SA → backup SA after 15 min → team lead after 1 hr → manager & customers after 4 hrs)",
         "To increase alert noise so staff check every minor warning",
-        "To disable SNMP traps during business hours"
+        "To disable SNMP traps during business hours",
+        "To automatically format disks after 15 minutes of downtime",
+        "To define a written timeline for escalating unresolved alerts (e.g., on-call SA → backup SA after 15 min → team lead after 1 hr → manager & customers after 4 hrs)"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "An escalation policy is a written rule specifying how long an issue may persist before escalating from on-call SA to backup SA, team lead, and manager."
     },
     {
@@ -144,12 +144,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the two critical rules when implementing an Active Monitoring System (§22.1.2.4) that automatically fixes problems?",
       choices: [
-        "Log every automated action for human review, and automate only well-understood fixes",
-        "Hide automated fixes from logs, and automate experimental fixes first",
         "Delete the monitoring database weekly, and disable escalation",
-        "Restart every server on the network once an hour"
+        "Restart every server on the network once an hour",
+        "Log every automated action for human review, and automate only well-understood fixes",
+        "Hide automated fixes from logs, and automate experimental fixes first"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Active monitoring must log every action for later human review and automate only well-understood problems (wrong auto-fixes can mask root causes)."
     },
     {
@@ -158,12 +158,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is 'Metamonitoring' (§22.2.7), and why do sites often need it?",
       choices: [
-        "Monitoring the monitoring system itself with a separate check so a dead master monitor does not create false silence",
-        "Storing 10 years of raw packet captures on tape",
         "Using Prometheus solely for printer toner levels",
-        "Replacing end-to-end tests with simple ICMP ping checks"
+        "Replacing end-to-end tests with simple ICMP ping checks",
+        "Monitoring the monitoring system itself with a separate check so a dead master monitor does not create false silence",
+        "Storing 10 years of raw packet captures on tape"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Metamonitoring watches the monitoring master itself ('If no alert in 3 days, is the monitor dead?'), while local data gatherers help scale polling across campuses."
     },
 
@@ -174,12 +174,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which sequence correctly traces how an email travels from sender to recipient (§23.1.4)?",
       choices: [
+        "MTA (sender) → MUA (relay) → SMTP 110 → MDA (recipient)",
         "MUA (sender) → MTA (relay/transport) → Spam/Virus Filter → MDA (delivery & store) → MUA (recipient via IMAP/POP3)",
         "MDA (sender) → POP3 → MUA (relay) → DNS → MTA (recipient)",
-        "MUA (sender) → SAN → IMAP → SPF → MUA (recipient)",
-        "MTA (sender) → MUA (relay) → SMTP 110 → MDA (recipient)"
+        "MUA (sender) → SAN → IMAP → SPF → MUA (recipient)"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Sender's MUA submits to an MTA (port 587), MTAs relay via port 25 through spam/virus filters, the MDA delivers to the mailbox store, and the recipient's MUA reads via IMAP or POP3."
     },
     {
@@ -202,12 +202,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does IMAP differ from POP3 for end users?",
       choices: [
-        "IMAP keeps messages on the server and syncs across multiple devices; POP3 downloads messages to one device and usually removes them from the server",
         "IMAP downloads and deletes mail from the server; POP3 keeps everything synced across phones and laptops",
         "IMAP is only for sending mail; POP3 is only for filtering spam",
-        "Both protocols use port 25 exclusively"
+        "Both protocols use port 25 exclusively",
+        "IMAP keeps messages on the server and syncs across multiple devices; POP3 downloads messages to one device and usually removes them from the server"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "IMAP (ports 143/993) keeps messages on the server so multiple devices stay in sync; POP3 (ports 110/995) downloads mail to a single device."
     },
     {
@@ -216,12 +216,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which Philippine law must an organization's email privacy policy comply with (overseen by the National Privacy Commission)?",
       choices: [
-        "RA 10173 (Data Privacy Act of 2012)",
         "RA 8484 (Access Devices Regulation Act)",
         "RA 9710 (Magna Carta of Women)",
-        "RA 4200 (Anti-Wiretapping Act)"
+        "RA 4200 (Anti-Wiretapping Act)",
+        "RA 10173 (Data Privacy Act of 2012)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Ch. 3 Lesson 2 cites RA 10173 (Data Privacy Act of 2012), requiring clear email privacy policies acknowledged by every employee."
     },
     {
@@ -239,12 +239,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why should email NEVER be delivered directly to desktop machines (§23.1.4)?",
       choices: [
-        "Desktop machines lack reliable backups and uninterrupted power",
-        "Desktops cannot run TCP/IP protocols",
         "Desktops block all DNS MX lookups",
-        "Desktops automatically act as open relays"
+        "Desktops automatically act as open relays",
+        "Desktop machines lack reliable backups and uninterrupted power",
+        "Desktops cannot run TCP/IP protocols"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Desktop computers lack reliable power and backups; centralizing mail delivery onto dedicated servers improves reliability and keeps the architecture simple."
     },
     {
@@ -253,12 +253,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which three email authentication mechanisms are published as DNS TXT records to prevent domain spoofing?",
       choices: [
+        "S/MIME (desktop certs), IMAP (sync), and POP3 (download)",
         "SPF (authorized sending servers), DKIM (cryptographic integrity signature), and DMARC (policy on failure: none, quarantine, reject)",
         "SNMP (polling), RAID (mirroring), and CUPS (spooling)",
-        "NFS (file sharing), SMB (Windows share), and iSCSI (block LUNs)",
-        "S/MIME (desktop certs), IMAP (sync), and POP3 (download)"
+        "NFS (file sharing), SMB (Windows share), and iSCSI (block LUNs)"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "SPF (RFC 7208), DKIM (RFC 6376), and DMARC (RFC 7489) work together as DNS TXT records to verify authorized senders, message integrity, and enforcement policy."
     },
     {
@@ -306,12 +306,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the main trade-off between Decentralized printing (a printer on every desk) and Centralized printing (shared floor/hallway printers)?",
       choices: [
-        "Decentralized is convenient for users but very expensive with many supplies/models; Centralized lowers cost per page and simplifies maintenance/monitoring, though users walk farther",
         "Decentralized is cheaper per page; Centralized requires every user to buy their own toner",
         "Decentralized requires a central spooler; Centralized uses peer-to-peer USB cables",
-        "Both have identical hardware and maintenance costs"
+        "Both have identical hardware and maintenance costs",
+        "Decentralized is convenient for users but very expensive with many supplies/models; Centralized lowers cost per page and simplifies maintenance/monitoring, though users walk farther"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Centralized shared printers reduce cost per page, supplies variety, and support overhead, while decentralized desk printers maximize convenience at high cost."
     },
     {
@@ -320,12 +320,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which SIX elements belong in a Print Architecture Policy (§24.1.2)?",
       choices: [
-        "Centralization, Spooling, Maintenance, Accounting, Supplies, and Standards",
-        "SPF, DKIM, DMARC, MX, IMAP, and POP3",
         "RAID 0, RAID 1, RAID 5, RAID 6, RAID 10, and Hot Spare",
-        "Request, Evaluate, Package, Publish, Announce, and Retire"
+        "Request, Evaluate, Package, Publish, Announce, and Retire",
+        "Centralization, Spooling, Maintenance, Accounting, Supplies, and Standards",
+        "SPF, DKIM, DMARC, MX, IMAP, and POP3"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Print Architecture Policy covers six elements: Centralization, Spooling, Maintenance, Accounting, Supplies, and Standards."
     },
     {
@@ -334,12 +334,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does a 'Central Funnel' print architecture improve on 'Peer-to-Peer' printing, and what is its main weak point?",
       choices: [
+        "Peer-to-Peer makes tracking rogue jobs easy, while Central Funnel cannot count pages",
         "Central Funnel routes jobs through a print server for single-point driver updates, quotas/billing, and smart routing; its weak point is a single point of failure, mitigated by a second spooler",
         "Peer-to-Peer supports quotas and smart routing, while Central Funnel updates every desktop driver manually",
-        "Central Funnel eliminates print servers completely, while Peer-to-Peer requires two spoolers",
-        "Peer-to-Peer makes tracking rogue jobs easy, while Central Funnel cannot count pages"
+        "Central Funnel eliminates print servers completely, while Peer-to-Peer requires two spoolers"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Central Funnel uses a print server (spooler) for centralized driver management, accounting/quotas, and smart routing, adding a second spooler to remove the single point of failure."
     },
     {
@@ -348,12 +348,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the CUPS lab command `sudo lpadmin -p LAB-PRN1 -E -v ipp://192.168.1.50/ipp/print -m everywhere`, what does `-m everywhere` do?",
       choices: [
+        "Forces single-sided printing on every tray",
         "Uses IPP Everywhere (driverless printing), avoiding vendor-specific drivers for modern printers",
         "Installs the printer on every Windows workstation over SMB",
-        "Deletes all queued print jobs across the campus",
-        "Forces single-sided printing on every tray"
+        "Deletes all queued print jobs across the campus"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "`-m everywhere` configures CUPS with IPP Everywhere so modern printers work without vendor-specific driver files."
     },
     {
@@ -385,12 +385,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which protocol is commonly used to monitor printer status (paper, toner, jams, and errors)?",
       choices: [
-        "SNMP",
         "POP3",
         "iSCSI",
-        "SSH"
+        "SSH",
+        "SNMP"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Printers are commonly monitored via SNMP for paper, toner levels, jams, and hardware errors."
     },
     {
@@ -399,12 +399,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What environmental and safety practices are recommended for print services (§24.1.6, §24.2)?",
       choices: [
-        "Default to duplex (double-sided) printing, recycle toxic toner cartridges, and shred confidential printouts (grades, passwords, personal data)",
-        "Throw empty toner cartridges in regular trash and default to single-sided color printing",
         "Disable print preview so pages print faster",
-        "Leave confidential grade sheets on shared hallway trays"
+        "Leave confidential grade sheets on shared hallway trays",
+        "Default to duplex (double-sided) printing, recycle toxic toner cartridges, and shred confidential printouts (grades, passwords, personal data)",
+        "Throw empty toner cartridges in regular trash and default to single-sided color printing"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Lesson 3 stresses duplex defaults, print preview, recycling toxic toner cartridges ('A page not printed is best'), and shredding confidential output."
     },
     {
@@ -413,12 +413,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why should trained clerical staff—rather than random end users—refill paper/toner and clear jams (§24.2)?",
       choices: [
-        "Trained staff handle supplies safely and avoid damaging internal printer parts",
-        "End users are forbidden from picking up their own printed pages",
         "Clerical staff rewrite CUPS source code during refills",
-        "Only clerical staff can see printer labels"
+        "Only clerical staff can see printer labels",
+        "Trained staff handle supplies safely and avoid damaging internal printer parts",
+        "End users are forbidden from picking up their own printed pages"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Dedicated clerical support prevents broken parts and messy toner spills caused by untrained users."
     },
     {
@@ -438,12 +438,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which statement accurately differentiates DAS, NAS, and SAN (§25.1.1)?",
       choices: [
+        "NAS uses iSCSI block storage exclusively, while SAN uses NFS file shares",
         "DAS connects directly to one server by cable; NAS shares files/folders over a normal LAN via NFS or SMB/CIFS; SAN provides block storage (LUNs) over a dedicated high-speed network via Fibre Channel or iSCSI",
         "DAS uses Fibre Channel across campuses; NAS provides raw unformatted LUNs; SAN shares home folders over Wi-Fi",
-        "DAS is cloud-only; NAS is USB thumb drives; SAN is a print spooler",
-        "NAS uses iSCSI block storage exclusively, while SAN uses NFS file shares"
+        "DAS is cloud-only; NAS is USB thumb drives; SAN is a print spooler"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "DAS = direct cable to one server; NAS = file server over LAN (NFS/SMB); SAN = dedicated low-latency storage network delivering raw block LUNs (Fibre Channel/iSCSI)."
     },
     {
@@ -466,12 +466,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Compare RAID 1, RAID 5, RAID 6, and RAID 10:",
       choices: [
-        "RAID 1 mirrors 2 disks (50% overhead); RAID 5 uses distributed parity (min 3 disks, survives 1 failure); RAID 6 uses double parity (survives 2 failures); RAID 10 uses mirrored stripes (min 4 disks, best reliability, most expensive)",
         "RAID 1 survives 2 disk failures; RAID 5 uses 2 disks; RAID 6 is striping without parity; RAID 10 is the cheapest",
         "RAID 5 has faster writes than RAID 0; RAID 10 survives zero failures; RAID 1 uses distributed parity",
-        "RAID 6 uses 1 disk; RAID 10 is identical to RAID 0"
+        "RAID 6 uses 1 disk; RAID 10 is identical to RAID 0",
+        "RAID 1 mirrors 2 disks (50% overhead); RAID 5 uses distributed parity (min 3 disks, survives 1 failure); RAID 6 uses double parity (survives 2 failures); RAID 10 uses mirrored stripes (min 4 disks, best reliability, most expensive)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Table 25.1 & §25.1.1.2: RAID 1 = mirroring; RAID 5 = single distributed parity (min 3 disks); RAID 6 = double parity (2 failures); RAID 10 = mirrored stripes (min 4 disks, best reliability, highest cost)."
     },
     {
@@ -489,12 +489,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is a 'hot spare' in a RAID array?",
       choices: [
-        "An extra unused disk already installed that automatically takes over and rebuilds when an active disk fails",
         "A cloud backup copy kept in another city",
         "A heated server rack cooling fan",
-        "A second network card used only for printing"
+        "A second network card used only for printing",
+        "An extra unused disk already installed that automatically takes over and rebuilds when an active disk fails"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "A hot spare sits idle inside the array and automatically begins rebuilding as soon as an active drive fails."
     },
     {
@@ -503,12 +503,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the five steps to manage storage (§25.1.2), what should SAs do FIRST when assessing needs?",
       choices: [
-        "Talk to each department first about their needs, THEN measure current usage",
-        "Buy the cheapest NAS boxes before asking anyone",
         "Delete old user files without notice to free space",
-        "Move all databases onto desktop hard drives"
+        "Move all databases onto desktop hard drives",
+        "Talk to each department first about their needs, THEN measure current usage",
+        "Buy the cheapest NAS boxes before asking anyone"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Step 1 of managing storage (§25.1.2): Talk to each department first about needs, THEN measure current usage."
     },
     {
@@ -517,12 +517,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why does Lesson 4 warn that 'with 8 drives, a failure is 8 times as likely'?",
       choices: [
+        "Eight drives reduce storage capacity below a single drive",
         "Every additional drive multiplies the chance that at least one drive will fail, making monitoring, spares, and backups essential",
         "Having 8 drives disables all filesystems like ext4 and NTFS",
-        "RAID controllers overheat whenever more than 2 drives are connected",
-        "Eight drives reduce storage capacity below a single drive"
+        "RAID controllers overheat whenever more than 2 drives are connected"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Disks fail eventually; increasing drive count increases aggregate failure probability, underscoring the need for RAID, spares, monitoring, and backups."
     },
     {
@@ -559,12 +559,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What does Continuous Data Protection (CDP) provide (§25.2)?",
       choices: [
-        "Records every storage change so data can be rolled back to any exact point in time",
         "Automatically shrinks PDF files before printing",
         "Blocks spam emails before they reach an MTA",
-        "Encrypts SNMPv1 community strings"
+        "Encrypts SNMPv1 community strings",
+        "Records every storage change so data can be rolled back to any exact point in time"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "CDP captures every write/change continuously, enabling point-in-time recovery to virtually any second."
     },
 
@@ -575,12 +575,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "According to Lesson 5 (Ch. 26), what is the true goal of a backup system?",
       choices: [
-        "The RESTORE—design the system starting from the restores you need",
-        "Writing as many tapes per week as possible",
         "Keeping backups exclusively on the same disk as production data",
-        "Running manual copies only after a server crashes"
+        "Running manual copies only after a server crashes",
+        "The RESTORE—design the system starting from the restores you need",
+        "Writing as many tapes per week as possible"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "'The goal is the RESTORE. Backups are a necessary evil. Design the system by starting from the restores you need.'"
     },
     {
@@ -589,12 +589,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the THREE primary reasons for restores (§26.1.1–26.1.2)?",
       choices: [
+        "Hiring SAs, firing SAs, and quarterly staff meetings",
         "Accidental deletion, disk failure, and archival (legal/finance)",
         "Faster printing, lower electricity bills, and software licensing",
-        "Email spam filtering, SNMP polling, and DNS routing",
-        "Hiring SAs, firing SAs, and quarterly staff meetings"
+        "Email spam filtering, SNMP polling, and DNS routing"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "The three reasons for restores are (1) accidental deletion, (2) disk failure, and (3) archival needs (e.g., quarterly/yearly legal/financial snapshots)."
     },
     {
@@ -603,12 +603,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In NIST SP 800-34 Rev. 1, how do RPO and RTO differ?",
       choices: [
+        "Both terms measure network latency on a SAN",
         "RPO (Recovery Point Objective) = maximum acceptable age/amount of data lost; RTO (Recovery Time Objective) = maximum acceptable downtime before service is restored",
         "RPO = maximum downtime allowed; RTO = maximum tape capacity",
-        "RPO = speed of a full backup; RTO = number of offsite copies",
-        "Both terms measure network latency on a SAN"
+        "RPO = speed of a full backup; RTO = number of offsite copies"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Timeline: [Last good backup] <--- RPO ---> [Disaster] <--- RTO ---> [Service restored]. RPO governs data loss; RTO governs recovery duration."
     },
     {
@@ -631,12 +631,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the textbook's backup cycle example (4 GB partition, 5% daily change, full Friday + incrementals Sun–Thu), why shouldn't incrementals run indefinitely without another full backup?",
       choices: [
-        "By day 11, cumulative daily incrementals would exceed the size of a fresh full backup (and restores grow dangerously long)",
         "Tape drives stop accepting writes after 7 days",
         "Differential backups overwrite the operating system on day 11",
-        "Cron jobs cannot run more than once a month"
+        "Cron jobs cannot run more than once a month",
+        "By day 11, cumulative daily incrementals would exceed the size of a fresh full backup (and restores grow dangerously long)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Table 26.1 shows a 7-day cycle uses 49 GB vs. 168 GB for daily fulls, and by day 11 cumulative incrementals would exceed a new full backup."
     },
     {
@@ -645,12 +645,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the CISA '3-2-1 Backup Rule' (and its modern ransomware addition)?",
       choices: [
-        "3 copies of data, on 2 different media types, with 1 copy offsite—plus an offline or immutable copy for ransomware resilience",
-        "3 servers, 2 admins, 1 password shared on a whiteboard",
         "3 full backups per hour, 2 local USB drives, 1 email attachment",
-        "3 RAID levels, 2 network cards, 1 UPS"
+        "3 RAID levels, 2 network cards, 1 UPS",
+        "3 copies of data, on 2 different media types, with 1 copy offsite—plus an offline or immutable copy for ransomware resilience",
+        "3 servers, 2 admins, 1 password shared on a whiteboard"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "3-2-1 = 3 copies (1 primary + 2 backups), 2 media types, 1 offsite, plus an offline/immutable copy to survive ransomware."
     },
     {
@@ -659,12 +659,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why must backups be secured as strictly as production servers and requesters verified before restoring (§26.1.8)?",
       choices: [
-        "Backups hold all organizational data—an unauthorized restore or stolen backup leaks confidential information",
-        "Production servers do not contain user data",
         "Verification speeds up `tar` compression",
-        "End users prefer public read access to all backup tapes"
+        "End users prefer public read access to all backup tapes",
+        "Backups hold all organizational data—an unauthorized restore or stolen backup leaks confidential information",
+        "Production servers do not contain user data"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Restored files may be confidential, and backups contain all enterprise data, so access control and requester verification are mandatory."
     },
     {
@@ -673,12 +673,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What does the crontab line `0 23 * * 5 /usr/local/bin/backup-home.sh` do?",
       choices: [
+        "Restores `/home` automatically every Sunday at midnight",
         "Runs the backup script every Friday at 11:00 PM (23:00)",
         "Runs the backup script at 5:00 AM on the 23rd of every month",
-        "Runs the backup script every 23 minutes on weekdays",
-        "Restores `/home` automatically every Sunday at midnight"
+        "Runs the backup script every 23 minutes on weekdays"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Cron fields: minute `0`, hour `23` (11 PM), any day-of-month `*`, any month `*`, day-of-week `5` (Friday)."
     },
     {
@@ -712,12 +712,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why must the SA team proactively provide a managed remote access service (§27.1)?",
       choices: [
-        "If SAs don't provide remote access, customers will build their own, which will be less secure and less managed",
         "Because remote access completely replaces internal LANs",
         "Because remote users never need technical support",
-        "To let external vendors manage all user passwords"
+        "To let external vendors manage all user passwords",
+        "If SAs don't provide remote access, customers will build their own, which will be less secure and less managed"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Core maxim of Lesson 6: if SAs don't offer a secure, managed remote access option, users invent insecure workarounds (shadow IT)."
     },
     {
@@ -735,12 +735,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which FOUR types of remote access solutions are defined in NIST SP 800-46 Rev. 2?",
       choices: [
-        "Tunneling (VPN), Portals, Remote desktop (RDP/VNC), and Direct application access (e.g., webmail over HTTPS)",
         "SNMP, SMTP, IMAP, and POP3",
         "DAS, NAS, SAN, and CDP",
-        "Full, Incremental, Differential, and Archival"
+        "Full, Incremental, Differential, and Archival",
+        "Tunneling (VPN), Portals, Remote desktop (RDP/VNC), and Direct application access (e.g., webmail over HTTPS)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "NIST SP 800-46 Rev. 2 categorizes remote access into Tunneling (VPN), Portals, Remote desktop, and Direct application access."
     },
     {
@@ -749,12 +749,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "When outsourcing remote connectivity to an ISP/provider, which component must an organization NEVER outsource (§27.1.5)?",
       choices: [
-        "Authentication — always keep authentication in-house",
-        "Internet bandwidth provisioning",
         "Regional Wi-Fi/cellular transport",
-        "Physical fiber cabling"
+        "Physical fiber cabling",
+        "Authentication — always keep authentication in-house",
+        "Internet bandwidth provisioning"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "CRITICAL RULE (§27.1.5): You may outsource access transport, but NEVER outsource authentication—keep central authentication in-house for auditing and instant revocation."
     },
     {
@@ -763,12 +763,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Trace the correct path of a secure corporate VPN connection (§27.1.6–27.1.7):",
       choices: [
+        "Internal server → ISP open relay → remote client's local printer",
         "Remote VPN client → encrypted tunnel over Internet → VPN gateway/firewall → gateway checks login + MFA against central auth server → allowed traffic reaches internal servers",
         "Remote browser → unencrypted HTTP → internal database → central auth server → ISP router",
-        "Remote client → exposed port 3389 RDP directly on internal PC → external firewall",
-        "Internal server → ISP open relay → remote client's local printer"
+        "Remote client → exposed port 3389 RDP directly on internal PC → external firewall"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Traffic travels in an encrypted tunnel to the perimeter VPN gateway, which verifies login + MFA via the central authentication server before permitting internal access."
     },
     {
@@ -814,12 +814,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why should all remote access methods share ONE central authentication database (§27.1.6)?",
       choices: [
-        "It simplifies auditing, enforces consistent MFA, and gives one place to disable access immediately when someone leaves",
         "It allows employees to reuse former staff email addresses",
         "It removes the need for a VPN gateway",
-        "It lets users install unauthorized software"
+        "It lets users install unauthorized software",
+        "It simplifies auditing, enforces consistent MFA, and gives one place to disable access immediately when someone leaves"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "A single central auth DB (e.g., AD/LDAP) enables uniform access control, auditing, MFA, and instant revocation on termination."
     },
     {
@@ -828,12 +828,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why should an organization limit the number of remote access technologies it supports (§27.2)?",
       choices: [
-        "Supporting too many different technologies drives up support complexity and costs",
-        "Because NIST SP 800-46 limits companies to one remote user",
         "Because VPN gateways can only hold 10 accounts",
-        "To prevent staff from working from home"
+        "To prevent staff from working from home",
+        "Supporting too many different technologies drives up support complexity and costs",
+        "Because NIST SP 800-46 limits companies to one remote user"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Standardizing on a small, well-supported set of remote access technologies controls support costs and improves security."
     },
 
@@ -844,12 +844,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is a Software Depot (§28.1.1), and how does it benefit an organization?",
       choices: [
+        "A public torrent mirror for unlicensed commercial games",
         "A central library of approved, tested software that avoids duplicate effort, saves bandwidth, keeps versions consistent, tracks licenses, provides a trusted source, and speeds new-machine setup",
         "A physical storeroom for broken keyboards and old CRT monitors",
-        "A mail relay that filters spam from external senders",
-        "A public torrent mirror for unlicensed commercial games"
+        "A mail relay that filters spam from external senders"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "A software depot finds, packages, tests, and distributes approved software centrally—saving effort/bandwidth and ensuring consistency, license compliance, and security."
     },
     {
@@ -858,12 +858,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why must a Software Depot Policy strictly restrict who may contribute packages (§28.1.3)?",
       choices: [
+        "To stop Group Policy from installing `.MSI` files",
         "Otherwise an attacker or careless user could plant a Trojan horse under a familiar program name",
         "Because only two packages can ever be stored in one directory",
-        "So users are forced to compile every app from source",
-        "To stop Group Policy from installing `.MSI` files"
+        "So users are forced to compile every app from source"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Strict contributor control prevents malicious packages (Trojan horses) or untested software from poisoning the trusted depot."
     },
     {
@@ -886,12 +886,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does a classic UNIX/Linux Software Depot differ from a Windows Software Depot (§28.1.6)?",
       choices: [
-        "UNIX/Linux depots run software directly from versioned network directories using symlinks (e.g., `/sw/bin`); Windows depots store `.MSI`/`.EXE` installers pushed/installed locally onto each PC",
         "UNIX/Linux uses `.MSI` packages via Group Policy; Windows runs apps directly from `/sw/bin` symlinks",
         "UNIX/Linux cannot run two versions of a tool side-by-side; Windows relies strictly on symlinks",
-        "Both platforms only support manual CD-ROM installation"
+        "Both platforms only support manual CD-ROM installation",
+        "UNIX/Linux depots run software directly from versioned network directories using symlinks (e.g., `/sw/bin`); Windows depots store `.MSI`/`.EXE` installers pushed/installed locally onto each PC"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "UNIX/Linux depots execute directly from versioned directories via symlinks (`PATH`), while Windows depots host installers installed locally (often via AD Group Policy)."
     },
     {
@@ -900,12 +900,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In a UNIX/Linux depot, what does `ln -sfn ../perl-5.10.0/bin/perl /sw/bin/perl` accomplish?",
       choices: [
-        "Switches the default version (or rolls back) cleanly by updating the symbolic link in `/sw/bin` while keeping multiple versions side-by-side",
-        "Formats `/sw/bin` as an ext4 RAID array",
         "Deletes all earlier versions of Perl permanently",
-        "Creates an Apache virtual host configuration"
+        "Creates an Apache virtual host configuration",
+        "Switches the default version (or rolls back) cleanly by updating the symbolic link in `/sw/bin` while keeping multiple versions side-by-side",
+        "Formats `/sw/bin` as an ext4 RAID array"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Updating the symlink changes the default version or rolls back instantly without breaking users who invoke a specific versioned directory."
     },
     {
@@ -914,12 +914,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which command-line tools manage modern software packages on Ubuntu/Debian Linux, RHEL/Fedora Linux, and Windows respectively?",
       choices: [
-        "`apt` (Ubuntu/Debian), `dnf`/`yum` (RHEL/Fedora), and `winget` (Windows)",
-        "`mdadm` (Ubuntu), `wbadmin` (RHEL), and `lpstat` (Windows)",
         "`nc` (Ubuntu), `dig` (RHEL), and `mstsc` (Windows)",
-        "`a2ensite` (Ubuntu), `cron` (RHEL), and `tar` (Windows)"
+        "`a2ensite` (Ubuntu), `cron` (RHEL), and `tar` (Windows)",
+        "`apt` (Ubuntu/Debian), `dnf`/`yum` (RHEL/Fedora), and `winget` (Windows)",
+        "`mdadm` (Ubuntu), `wbadmin` (RHEL), and `lpstat` (Windows)"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Modern depot tools: `apt` on Debian/Ubuntu, `dnf`/`yum` on RHEL/Fedora, and `winget` (plus AD Group Policy `.MSI` deployment) on Windows."
     },
     {
@@ -937,12 +937,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why might users need multiple versions of the same software tool in a depot at the same time (§28.1.2)?",
       choices: [
+        "Because Windows `.MSI` installers cannot overwrite older files",
         "During migrations or coursework when different projects/scripts depend on older and newer compiler or runtime versions simultaneously",
         "Because every PC can only execute software from a different subnet",
-        "To intentionally cause version conflicts across labs",
-        "Because Windows `.MSI` installers cannot overwrite older files"
+        "To intentionally cause version conflicts across labs"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Users often need side-by-side versions (e.g., two compilers or runtimes) while migrating code without breaking existing work."
     },
     {
@@ -976,12 +976,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which sequence shows what happens when a user enters a URL in a browser (§29.1.1, §29.1.4)?",
       choices: [
-        "Browser → DNS server (resolves name to IP) → Web server (receives HTTPS request) → Application (runs code) → Database (returns data; page assembled and sent back)",
         "Browser → Database → DNS server → Print spooler → Web server",
         "Application → DNS server → Browser → Mail relay → Firewall",
-        "Web server → Browser → iSCSI LUN → Application"
+        "Web server → Browser → iSCSI LUN → Application",
+        "Browser → DNS server (resolves name to IP) → Web server (receives HTTPS request) → Application (runs code) → Database (returns data; page assembled and sent back)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "DNS resolves the domain name to an IP, the web server accepts the HTTP/HTTPS request, hands dynamic work to the app, which queries the database and returns the assembled page."
     },
     {
@@ -990,12 +990,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does the role of a 'Webmaster' differ from a 'Web System Administrator' (§29.1.2)?",
       choices: [
-        "The Webmaster manages site CONTENT and policy (like a newspaper editor); the Web SA manages the MACHINERY (servers, security, scaling, monitoring) and must not be a content bottleneck",
         "The Webmaster patches the Linux kernel; the Web SA writes marketing articles and approves photos",
         "The Webmaster manages DNS and RAID; the Web SA edits HTML typos",
-        "Both roles are identical and must be performed by the same person"
+        "Both roles are identical and must be performed by the same person",
+        "The Webmaster manages site CONTENT and policy (like a newspaper editor); the Web SA manages the MACHINERY (servers, security, scaling, monitoring) and must not be a content bottleneck"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "'SAs run the machinery; content owners run the content.' SAs should never become a bottleneck for routine content updates."
     },
     {
@@ -1004,12 +1004,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In Apache, what allows hosting multiple domain names on one server, and what is the Windows IIS equivalent?",
       choices: [
-        "Name-based virtual hosting (`<VirtualHost *:80>` + `ServerName`) in Apache; 'Site bindings' in Windows IIS",
-        "IP-only RAID striping in Apache; 'Storage Spaces' in IIS",
         "DMARC TXT records in Apache; 'Group Policy' in IIS",
-        "Symbolic links in `/sw/bin` in Apache; 'wbadmin' in IIS"
+        "Symbolic links in `/sw/bin` in Apache; 'wbadmin' in IIS",
+        "Name-based virtual hosting (`<VirtualHost *:80>` + `ServerName`) in Apache; 'Site bindings' in Windows IIS",
+        "IP-only RAID striping in Apache; 'Storage Spaces' in IIS"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Apache uses Name-based VirtualHosts (`a2ensite`, `apache2ctl configtest`, `systemctl reload apache2`); IIS uses Site bindings."
     },
     {
@@ -1018,12 +1018,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which web-specific metrics should be monitored beyond basic ping checks (§29.1.5)?",
       choices: [
+        "Only workstation mouse clicks",
         "HTTP error codes (404, 500), page response time, request volume, TLS certificate expiry dates, and disk space for logs",
         "Only toner levels and paper tray capacity",
-        "Only POP3 download sizes",
-        "Only workstation mouse clicks"
+        "Only POP3 download sizes"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Web monitoring tracks HTTP 404/500 errors, page latency, request rates, TLS cert expiration dates, and log disk usage."
     },
     {
@@ -1060,12 +1060,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which three identical servers make up the Web Production Process for high-visibility websites (§29.1.9.4)?",
       choices: [
-        "Development (authors build/edit) → Staging/Test (changes reviewed & tested) → Production (approved changes live)",
         "Backup → Archive → Tape Vault",
         "SMTP Relay → MDA → POP3",
-        "Peer-to-Peer → Print Spooler → Shredder"
+        "Peer-to-Peer → Print Spooler → Shredder",
+        "Development (authors build/edit) → Staging/Test (changes reviewed & tested) → Production (approved changes live)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "High-visibility web publishing flows through three identical environments: Development → Staging/Test → Production."
     },
     {
@@ -1083,12 +1083,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Who owns web content and the change-control process in a well-run organization (§29.1.8–29.1.9)?",
       choices: [
-        "Content belongs to creating groups (e.g., PR, departments), guided by a stakeholder web council and designated webmasters who own change-control",
-        "System administrators must personally write and approve every departmental announcement",
         "Any student or visitor can edit production HTML files directly",
-        "Changes go straight to production without review"
+        "Changes go straight to production without review",
+        "Content belongs to creating groups (e.g., PR, departments), guided by a stakeholder web council and designated webmasters who own change-control",
+        "System administrators must personally write and approve every departmental announcement"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Content belongs to creating groups; a web council of stakeholders and webmasters owns the change-control process so SAs aren't a bottleneck."
     },
     {
@@ -1097,12 +1097,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is a key disadvantage of Third-Party Web Hosting (§29.2.1) compared to self-hosting?",
       choices: [
+        "Users cannot open hosted sites in standard web browsers",
         "Concerns over data control, dependence on provider security/terms, staff reluctance to let go, and needing unified login across hosted and local systems",
         "The SA team has to install more power and cooling in the local server room",
-        "Third-party hosts never include backups or monitoring",
-        "Users cannot open hosted sites in standard web browsers"
+        "Third-party hosts never include backups or monitoring"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Third-party hosting removes local hardware/power/cooling overhead, but introduces data-control, vendor-dependence, and unified-login challenges."
     },
 
@@ -1113,12 +1113,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In sizing an SA team (§30.1.1), which problem is MORE common, and what is an overly large team often a sign of?",
       choices: [
+        "Every company needs at least 1 SA per 5 users regardless of work type",
         "Too small is more common (causing unreliable infrastructure and poor service); too large is often a sign of missing skills—fix with training or consultants before hiring",
         "Too large is more common; too small is fixed by cutting budgets further",
-        "Too small always means overpaid staff; too large improves communication",
-        "Every company needs at least 1 SA per 5 users regardless of work type"
+        "Too small always means overpaid staff; too large improves communication"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "SA teams are more often understaffed (seen as a cost center). An oversized, struggling team usually lacks skills—solve via training or consultants before adding headcount."
     },
     {
@@ -1141,12 +1141,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the SIX factors that decide SA team size (§30.1.1)?",
       choices: [
-        "People & machines, Complexity, Type of work, Service levels, Criticality, and Where time goes (measured via surveys/ticket system)",
         "SPF, DKIM, DMARC, MX, SLA, and RTO",
         "Salary, Location, Office size, Printer count, Age, and Gender",
-        "Physical, Remote, Service, Hardware, Software, and Network"
+        "Physical, Remote, Service, Hardware, Software, and Network",
+        "People & machines, Complexity, Type of work, Service levels, Criticality, and Where time goes (measured via surveys/ticket system)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "The 6 sizing factors are: people/machines, complexity, type of work, service levels, criticality, and where time actually goes."
     },
     {
@@ -1155,12 +1155,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does IT's reporting chain (CTO vs. CFO/COO) affect how IT is viewed (§30.1.3)?",
       choices: [
-        "Reporting to the CTO treats IT as an INVESTMENT linked to profits; reporting to the CFO/COO often treats IT as a COST to reduce (often grouped with facilities)",
-        "Reporting to the CFO doubles IT budgets automatically, while reporting to the CTO cuts funding",
         "Reporting to the CTO groups IT with janitorial facilities",
-        "The reporting chain has zero effect on IT budgets"
+        "The reporting chain has zero effect on IT budgets",
+        "Reporting to the CTO treats IT as an INVESTMENT linked to profits; reporting to the CFO/COO often treats IT as a COST to reduce (often grouped with facilities)",
+        "Reporting to the CFO doubles IT budgets automatically, while reporting to the CTO cuts funding"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Under a CTO, IT is seen as a profit-driving investment; under a CFO/COO, IT is frequently treated as an overhead cost to minimize."
     },
     {
@@ -1169,12 +1169,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the four kinds of SA work (§30.1.4), why must 'Deployment' staff be protected from urgent support requests?",
       choices: [
-        "So implementers can actually finish building new services without getting constantly pulled into firefighting",
-        "Because deployment staff do not have login accounts",
         "Because senior generalists forbid them from reading tickets",
-        "Because urgent requests are handled only by outside vendors"
+        "Because urgent requests are handled only by outside vendors",
+        "So implementers can actually finish building new services without getting constantly pulled into firefighting",
+        "Because deployment staff do not have login accounts"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "The four kinds of work are Maintenance/support, Deployment (protected from urgent interruptions to build new services), Design (architects), and Senior generalists (end-to-end integrators)."
     },
     {
@@ -1183,12 +1183,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which SA functions should be CENTRALIZED versus DISTRIBUTED (§30.1.5–30.1.7)?",
       choices: [
+        "Distribute the helpdesk phone numbers so every floor has a different one",
         "Centralize Infrastructure teams (auth, email, DNS, network, security) and First-Tier Helpdesk; Distribute Customer Support close to each department/college",
         "Centralize departmental customer support; Distribute DNS, authentication, and security policies to every desk",
-        "Centralize nothing; every college should run its own authentication and email server",
-        "Distribute the helpdesk phone numbers so every floor has a different one"
+        "Centralize nothing; every college should run its own authentication and email server"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Infrastructure and Tier-1 Helpdesk need consistency and centralization; customer support benefits from being embedded close to each department."
     },
     {
@@ -1220,12 +1220,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In Sample Organizational Structures (§30.3), what characterizes a Medium company, an E-commerce site, and a University?",
       choices: [
-        "Medium: dedicated helpdesk before 1,000 employees; E-commerce: revenue systems always come first; University: tight budgets, centralize despite departmental 'fiefdoms'",
         "Medium: no ticket system needed; E-commerce: internal printers come before checkout servers; University: unlimited funding",
         "Small company: 50 specialized architects; Medium: 1 lone SA; University: zero centralization",
-        "E-commerce merges site operations and desktop helpdesk under facilities"
+        "E-commerce merges site operations and desktop helpdesk under facilities",
+        "Medium: dedicated helpdesk before 1,000 employees; E-commerce: revenue systems always come first; University: tight budgets, centralize despite departmental 'fiefdoms'"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "§30.3: Small = 1–2 SAs + ticket system; Medium = dedicated helpdesk before 1,000 staff; E-commerce = revenue systems first; University = tight budgets & departmental fiefdoms."
     },
     {
@@ -1234,12 +1234,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What THREE questions must every SA funding model (centralized vs. decentralized) answer (§30.1.2)?",
       choices: [
-        "Who pays? How does it scale? What do customers get?",
         "Who compiles? Who prints? Who shreds?",
         "What is RPO? What is RTO? What is RAID?",
-        "Who is hired? Who is fired? Who is promoted?"
+        "Who is hired? Who is fired? Who is promoted?",
+        "Who pays? How does it scale? What do customers get?"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Every funding model must clearly answer: (1) Who pays?, (2) How does it scale when groups grow?, and (3) What services/SLAs do customers get?"
     },
 
@@ -1250,12 +1250,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How are 'Perception' and 'Visibility' contrasted in Lesson 2 (Ch. 31)?",
       choices: [
-        "Perception = Quality (HOW people see you—skilled, respectful); Visibility = Quantity (HOW MUCH people see of you)",
-        "Perception = Quantity of tickets closed; Visibility = Quality of cables",
         "Perception applies only to managers; Visibility applies only to printers",
-        "Both terms mean waiting silently in the server room"
+        "Both terms mean waiting silently in the server room",
+        "Perception = Quality (HOW people see you—skilled, respectful); Visibility = Quantity (HOW MUCH people see of you)",
+        "Perception = Quantity of tickets closed; Visibility = Quality of cables"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Perception is the quality of how customers view the SA team; Visibility is how much people see the team's work."
     },
     {
@@ -1264,12 +1264,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why is it critical that a new employee has their computer and ALL accounts ready on Day One (§31.1.1)?",
       choices: [
+        "So SAs never have to meet the new employee",
         "'Day one shapes every day after'—a bad start is hard to recover from, whereas a good start makes any later mistake look like a fluke",
         "Because new hires are required to write all documentation on Day One",
-        "Because HR deletes accounts if they are not used in the first hour",
-        "So SAs never have to meet the new employee"
+        "Because HR deletes accounts if they are not used in the first hour"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "First impressions stick: coordinating HR, managers, and SAs so accounts, PC, orientation, and 'getting started' docs are ready on day one builds lasting trust."
     },
     {
@@ -1306,12 +1306,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the 'My Computer Is Slow' example (§31.1.4.2), how does a System Advocate act differently from a System Clerk?",
       choices: [
-        "The Clerk blindly installs a faster NIC as told (fixing nothing); the Advocate measures to find the real bottleneck (e.g., low RAM or failing disk) and solves the actual problem",
         "The Clerk asks why the user needs it; the Advocate ignores the ticket",
         "The Clerk automates the task; the Advocate refuses to talk to customers",
-        "Both simply swap the network card without measuring"
+        "Both simply swap the network card without measuring",
+        "The Clerk blindly installs a faster NIC as told (fixing nothing); the Advocate measures to find the real bottleneck (e.g., low RAM or failing disk) and solves the actual problem"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "A System Clerk is reactive and literal; a System Advocate is proactive, investigates the true underlying need, and earns trust by solving the real cause."
     },
     {
@@ -1320,12 +1320,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the correct 3-Step Rule for automating a process (§31.1.4.3)?",
       choices: [
-        "1. Do the entire process manually first → 2. Automate exactly those steps → 3. Only then improve and add features",
-        "1. Add complex features first → 2. Write code before understanding the process → 3. Skip manual testing",
         "1. Outsource the process → 2. Delete documentation → 3. Automate alerts",
-        "1. Automate random steps → 2. Ask users to debug → 3. Never document"
+        "1. Automate random steps → 2. Ask users to debug → 3. Never document",
+        "1. Do the entire process manually first → 2. Automate exactly those steps → 3. Only then improve and add features",
+        "1. Add complex features first → 2. Write code before understanding the process → 3. Skip manual testing"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "'Do it by hand first, then automate': manual execution reveals edge cases before automation, and improvements come only after exact replication works."
     },
     {
@@ -1343,12 +1343,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which of the following are effective ways to increase positive SA visibility (§31.2.1–31.2.7)?",
       choices: [
+        "Causing small outages on purpose so users remember the SA team",
         "Status web page with a timestamp, regular management 1-on-1s, physical visibility of frontline staff, well-planned town halls, concise newsletters, and having lunch with customers",
         "Hiding in the basement data center and refusing meetings",
-        "Sending 5-page technical jargon emails every morning",
-        "Causing small outages on purpose so users remember the SA team"
+        "Sending 5-page technical jargon emails every morning"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "The 6 visibility builders are: timestamped status page, management 1-on-1s, physical visibility, town halls, simple newsletters, and lunch with customers."
     },
     {
@@ -1357,12 +1357,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "When writing maintenance/announcement email to all customers (§31.2.6), where must the most important information go?",
       choices: [
+        "Only sent after the outage has already started",
         "In the FIRST sentence ('Short, clear, first sentence first'), stating what, when, who is affected, what improves, and a contact",
         "At the very bottom after technical router logs",
-        "Inside an attached `.zip` file",
-        "Only sent after the outage has already started"
+        "Inside an attached `.zip` file"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Most people only read the beginning—put the key info in the first sentence, keep it brief, and include what/when/who/benefit/contact."
     },
     {
@@ -1396,12 +1396,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why is time management especially difficult for system administrators (§32.1.2)?",
       choices: [
-        "The job is driven by constant interruptions—other people's requests based on their priorities, while customers judge what you accomplish rather than hours worked",
         "SAs have no daily tasks or schedules",
         "Computers require manual rebooting every 10 minutes",
-        "Managers forbid SAs from planning their day"
+        "Managers forbid SAs from planning their day",
+        "The job is driven by constant interruptions—other people's requests based on their priorities, while customers judge what you accomplish rather than hours worked"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Interruption-driven work pulls SAs off plan; 'Work smarter, not harder' focuses on accomplishments rather than sheer hours."
     },
     {
@@ -1410,12 +1410,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which of the following are among the SIX time management techniques in Lesson 3 (§32.1.2.2–32.1.2.7)?",
       choices: [
-        "Write monthly goals ('fix the leak, not just mop the floor'), spend 5 minutes each morning planning, handle paper once, stay focused, do daily tasks first, and precompile decisions",
-        "Handle every email five times, skip daily planning, and delay daily tasks until midnight",
         "Keep 40 unrelated tabs open on screen to multitask",
-        "Wait for human time wasters to stop on their own without coaching"
+        "Wait for human time wasters to stop on their own without coaching",
+        "Write monthly goals ('fix the leak, not just mop the floor'), spend 5 minutes each morning planning, handle paper once, stay focused, do daily tasks first, and precompile decisions",
+        "Handle every email five times, skip daily planning, and delay daily tasks until midnight"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "The 6 techniques: monthly goals, 5-min morning plan, handle paper once, stay focused, daily tasks first, and precompile decisions."
     },
     {
@@ -1424,12 +1424,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the proper formula and emotional tone for an 'I Statement' (§32.1.3.1)?",
       choices: [
-        "`I feel [emotion] when you [action]`—expressing a soft emotion (like worry or frustration) rather than anger so listeners do not become defensive",
-        "`You always [blame]`—expressing loud anger to assert authority",
         "`Everyone thinks you are wrong`—avoiding personal pronouns",
-        "`Fix this immediately`—omitting any description of feelings or impact"
+        "`Fix this immediately`—omitting any description of feelings or impact",
+        "`I feel [emotion] when you [action]`—expressing a soft emotion (like worry or frustration) rather than anger so listeners do not become defensive",
+        "`You always [blame]`—expressing loud anger to assert authority"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "I statements focus on specific actions and soft emotions ('I feel frustrated when...') so others can respond constructively instead of getting defensive."
     },
     {
@@ -1438,12 +1438,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the THREE tools of Active Listening (§32.1.3.2)?",
       choices: [
+        "Buying, Integrating, and Gluing",
         "Mirroring (repeat in your own words), Summary statements (summarize group agreement), and Reflection (name the feeling to calm an emotional person)",
         "Interrupting, Lecturing, and Ignoring",
-        "Emailing, Texting, and Ticket closing",
-        "Buying, Integrating, and Gluing"
+        "Emailing, Texting, and Ticket closing"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "The 3 active listening tools are Mirroring ('So you are saying...'), Summary statements, and Reflection ('You sound frustrated')."
     },
     {
@@ -1466,12 +1466,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the 5 steps to Learn to Negotiate (§32.2.1), why should you aim for win-win and use silence after making an offer?",
       choices: [
-        "A vendor hurt by a bad deal gives poor service later, and waiting in silence after an offer often prompts concessions",
         "You should crush the vendor so they go bankrupt, and talk nonstop so they cannot think",
         "Negotiation only happens after you have already signed the contract",
-        "Start with the hardest points first and reveal all secrets immediately"
+        "Start with the hardest points first and reveal all secrets immediately",
+        "A vendor hurt by a bad deal gives poor service later, and waiting in silence after an offer often prompts concessions"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "5 negotiation steps: aim for win-win, recognize you're negotiating before signing, plan (must-have/give-up/secret), agree on easy points first, and use silence."
     },
     {
@@ -1489,12 +1489,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What does 'Managing Your Manager' (§32.2.3) recommend?",
       choices: [
-        "Learn your manager's priorities, report progress and problems early, and make your manager look good so they support you",
         "Hide outages from your manager until customers complain to the CEO",
         "Ignore your manager's goals and focus solely on pet projects",
-        "Wait until annual reviews to mention major roadblocks"
+        "Wait until annual reviews to mention major roadblocks",
+        "Learn your manager's priorities, report progress and problems early, and make your manager look good so they support you"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "'Pay attention to her priorities so she pays attention to yours'—inform early, align with their goals, and keep an 'awards wall' of thank-you notes."
     },
     {
@@ -1514,12 +1514,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the dual role of a Technical Manager, and what is their PRIMARY responsibility (§33.1, §33.3)?",
       choices: [
-        "Dual role: senior SA (mentoring/tech resource) + manager (budgets/contracts/alignment); Primary responsibility: communicate priorities, provide resources, and keep morale high",
-        "Dual role: helpdesk clerk + vendor; Primary responsibility: write every line of code personally",
         "Dual role: HR lawyer + accountant; Primary responsibility: avoid talking to customers",
-        "Dual role: PR editor + receptionist; Primary responsibility: minimize training budgets"
+        "Dual role: PR editor + receptionist; Primary responsibility: minimize training budgets",
+        "Dual role: senior SA (mentoring/tech resource) + manager (budgets/contracts/alignment); Primary responsibility: communicate priorities, provide resources, and keep morale high",
+        "Dual role: helpdesk clerk + vendor; Primary responsibility: write every line of code personally"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "A technical manager serves as both senior SA and manager, focusing primarily on communicating priorities, providing resources, and keeping morale high."
     },
     {
@@ -1528,12 +1528,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How should a technical manager handle angry customers blaming a team member (§33.1.1)?",
       choices: [
+        "Agree with the customer that the SA is incompetent",
         "Support the team—accept blame publicly for the group and protect members from angry customers (coaching privately if needed)",
         "Publicly name and shame the junior SA in front of the customer",
-        "Forward angry customer emails directly to the junior SA without comment",
-        "Agree with the customer that the SA is incompetent"
+        "Forward angry customer emails directly to the junior SA without comment"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Team responsibility #6 (Support): accept blame for the group externally and shield team members from angry customers."
     },
     {
@@ -1570,12 +1570,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why does Figure 33.1 warn against filling your day with 'small impact, small effort' tasks?",
       choices: [
-        "Easy, low-value tasks feel productive in the moment but delay high-impact projects ('one more little task' syndrome)",
         "Small-effort tasks always crash production servers",
         "Because big-impact, big-effort tasks belong in priority #4",
-        "Because customers hate quick password resets"
+        "Because customers hate quick password resets",
+        "Easy, low-value tasks feel productive in the moment but delay high-impact projects ('one more little task' syndrome)"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Knocking off endless easy, low-value tasks feels satisfying but crowds out major, high-impact work."
     },
     {
@@ -1584,12 +1584,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the FOUR steps on the 'Buy versus Build' continuum (§33.1.4.3), and what is its guiding question?",
       choices: [
-        "Buy → Integrate → Glue → Build; Guiding question: 'Which choice saves the most time and money over the life of the system?'",
-        "Build → Glue → Delete → Buy; Guiding question: 'Which choice uses the newest programming language?'",
         "Rent → Outsource → Fire → Hire; Guiding question: 'Which choice avoids writing contracts?'",
-        "Request → Evaluate → Package → Publish; Guiding question: 'Which choice is free upfront?'"
+        "Request → Evaluate → Package → Publish; Guiding question: 'Which choice is free upfront?'",
+        "Buy → Integrate → Glue → Build; Guiding question: 'Which choice saves the most time and money over the life of the system?'",
+        "Build → Glue → Delete → Buy; Guiding question: 'Which choice uses the newest programming language?'"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Buy (ready-made, e.g., office suite) → Integrate (configure, e.g., helpdesk) → Glue (script/connect systems) → Build (in-house when nothing suitable exists), judged by lifetime time and cost."
     },
     {
@@ -1598,12 +1598,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How far ahead should a technical manager listen to where each team member wants to be in their career path (§33.1.1)?",
       choices: [
+        "Career paths should never be discussed",
         "5 years",
         "1 week",
-        "30 years",
-        "Career paths should never be discussed"
+        "30 years"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Technical managers should discuss each person's 5-year career goals and help align projects, delegation, and conferences accordingly."
     },
     {
@@ -1621,12 +1621,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which 'Icing' practice helps technical managers prevent burnout while keeping their technical edge (§33.2)?",
       choices: [
+        "Refuse to delegate any complex tasks to senior SAs",
         "Keep a low-urgency technical project they enjoy as a refreshing break",
         "Take over all urgent Tier-1 helpdesk tickets permanently",
-        "Cancel all team social events and joint papers",
-        "Refuse to delegate any complex tasks to senior SAs"
+        "Cancel all team social events and joint papers"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "§33.2 ('The Icing') recommends strengthening the team, selling your department, growing your career, and keeping one enjoyable, low-urgency technical project."
     },
     {
@@ -1660,12 +1660,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How should technical staff and nontechnical managers bridge the communication language gap (§34.1.3)?",
       choices: [
-        "Technical staff avoid vague generalities and translate issues into business impact without jargon; nontechnical managers share relevant organizational news, ask questions until they understand, and respect SAs' expertise",
         "Technical staff speak exclusively in acronyms; managers avoid asking clarifying questions",
         "Managers forward every unverified office rumor to the SA team",
-        "Both sides communicate only once a year during performance reviews"
+        "Both sides communicate only once a year during performance reviews",
+        "Technical staff avoid vague generalities and translate issues into business impact without jargon; nontechnical managers share relevant organizational news, ask questions until they understand, and respect SAs' expertise"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Two-way effort: SAs drop jargon and speak business impact; managers inform SAs of relevant news, ask honest questions, and respect their expertise."
     },
     {
@@ -1674,12 +1674,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the guiding motto for quarterly staff meetings run by a nontechnical manager (§34.1.4)?",
       choices: [
-        "'Share the direction, empower the how'—the manager shares organizational direction, and SAs decide HOW to get there",
-        "'Micromanage every command'—the manager dictates exact shell scripts",
         "'Never hold meetings'—so SAs stay isolated from organizational goals",
-        "'Dump every corporate rumor'—to keep everyone anxious"
+        "'Dump every corporate rumor'—to keep everyone anxious",
+        "'Share the direction, empower the how'—the manager shares organizational direction, and SAs decide HOW to get there",
+        "'Micromanage every command'—the manager dictates exact shell scripts"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Quarterly meetings let the manager set the direction while empowering SAs to determine the technical execution ('how')."
     },
     {
@@ -1688,12 +1688,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why should a nontechnical manager involve senior SAs in the annual budget process and find funding in advance (§34.1.5–34.1.6)?",
       choices: [
-        "So SAs estimate realistic costs from the one-year plan, learn how budgeting works, and avoid having projects vetoed later for lack of funds",
-        "So senior SAs can approve their own unlimited salary raises",
         "So the manager never has to review the one-year plan",
-        "Because IT services last less than 6 months"
+        "Because IT services last less than 6 months",
+        "So SAs estimate realistic costs from the one-year plan, learn how budgeting works, and avoid having projects vetoed later for lack of funds",
+        "So senior SAs can approve their own unlimited salary raises"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Involving senior SAs builds cost awareness and prevents late surprises; securing money in advance prevents painful project vetoes."
     },
     {
@@ -1702,12 +1702,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "According to Lesson 5 (§34.2), why is a FIVE-YEAR vision important for SA services?",
       choices: [
+        "Because 5 years is the maximum age of an Ethernet cable",
         "IT services typically last 3–5 years, so a 5-year plan forecasts when major upgrades and capital budgets will be needed",
         "Because hardware never needs upgrading before 10 years",
-        "Because one-year plans are illegal in universities",
-        "Because 5 years is the maximum age of an Ethernet cable"
+        "Because one-year plans are illegal in universities"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Because major IT services have a 3–5 year lifecycle, a 5-year vision anticipates replacement and budget spikes ahead of time."
     },
     {
@@ -1748,12 +1748,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How does a nontechnical manager protect team morale during tough organizational times (§34.1.2)?",
       choices: [
-        "By shielding the SA team from office politics and supporting them in both good times and bad",
         "By blaming SAs whenever management cuts budgets",
         "By withholding all news that affects their systems",
-        "By sending the entire team to the same conference at once with no site coverage"
+        "By sending the entire team to the same conference at once with no site coverage",
+        "By shielding the SA team from office politics and supporting them in both good times and bad"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Shielding SAs from politics and backing them up preserves trust and motivates them to go the extra mile when emergencies happen."
     },
     {
@@ -1762,12 +1762,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "When comparing Technical vs. Nontechnical managers (Page 64), how do their 'Technical role' and 'Planning' differ?",
       choices: [
-        "Technical manager acts as mentor/technical resource and vision leader; Nontechnical manager trusts senior SAs for technical detail and collaborates with them on 1-year and 5-year plans",
         "Technical manager never mentors; Nontechnical manager writes code",
         "Technical manager avoids budgeting; Nontechnical manager ignores 5-year plans",
-        "Neither manager has any responsibility for team morale"
+        "Neither manager has any responsibility for team morale",
+        "Technical manager acts as mentor/technical resource and vision leader; Nontechnical manager trusts senior SAs for technical detail and collaborates with them on 1-year and 5-year plans"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "The comparison table (p. 64) contrasts technical mentoring/vision leadership against trusting senior SAs for technical depth while driving 1-year and 5-year planning."
     },
 
@@ -1778,12 +1778,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the TWO stages of hiring a system administrator (§35.1), and which stage is more complicated?",
       choices: [
-        "1. Identify (more complicated: decide needs, write JD, recruit, screen, interview) and 2. Persuade (respect candidate, sell position, retention)",
-        "1. Firing and 2. Offboarding (both equally simple)",
         "1. Outsourcing and 2. Consulting",
-        "1. Negotiating and 2. Auditing (Persuade is the only technical step)"
+        "1. Negotiating and 2. Auditing (Persuade is the only technical step)",
+        "1. Identify (more complicated: decide needs, write JD, recruit, screen, interview) and 2. Persuade (respect candidate, sell position, retention)",
+        "1. Firing and 2. Offboarding (both equally simple)"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Hiring has two stages: Identify (the more complicated stage) and Persuade (winning and retaining the right candidate)."
     },
     {
@@ -1792,12 +1792,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the TWO parts of a written Job Description, and how does it differ from a Job Advertisement (§35.1.1)?",
       choices: [
+        "There is no difference between a job description and a job advertisement",
         "Two parts: (1) Responsibilities and (2) Required skills (essential separated from desired, top items first); a Job Advertisement is the JD rewritten for outsiders plus contact details",
         "Two parts: (1) Salary history and (2) Office floorplan; a Job Ad is kept secret internally",
-        "Two parts: (1) Termination checklist and (2) Budget; a Job Ad is only sent to HR",
-        "There is no difference between a job description and a job advertisement"
+        "Two parts: (1) Termination checklist and (2) Budget; a Job Ad is only sent to HR"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "A job description lists responsibilities and required skills (most important at the top, separating essential vs. desired); a job ad adapts it for external applicants with contact info."
     },
     {
@@ -1834,12 +1834,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Where do the BEST SA job candidates usually come from, and why must teams move quickly once they find one (§35.1.3–35.1.4)?",
       choices: [
-        "Personal recommendations/referrals (from staff and customers); good candidates are available only briefly, so slow decisions lose them",
         "Random cold-callers; good candidates wait 6 months for an offer",
         "Recruiters who don't understand IT; slow committees improve candidate enthusiasm",
-        "Newspaper classifieds only; hiring speed does not matter"
+        "Newspaper classifieds only; hiring speed does not matter",
+        "Personal recommendations/referrals (from staff and customers); good candidates are available only briefly, so slow decisions lose them"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "Referrals yield the strongest candidates, recruiters must be educated about the role, and slow hiring loses top applicants."
     },
     {
@@ -1848,12 +1848,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the 'secret' to effective technical interviewing (§35.1.7)?",
       choices: [
-        "The FOLLOW-UP question (asking 'why?' and 'what if...?')—plus starting easy to build confidence and asking about real experience rather than self-ratings",
-        "Asking candidates to rate themselves 1–10 on Linux and stopping there",
         "Starting with the hardest trick question to embarrass the candidate",
-        "Having every interviewer ask the exact same surface question"
+        "Having every interviewer ask the exact same surface question",
+        "The FOLLOW-UP question (asking 'why?' and 'what if...?')—plus starting easy to build confidence and asking about real experience rather than self-ratings",
+        "Asking candidates to rate themselves 1–10 on Linux and stopping there"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Follow-up questions ('why?', 'what if...?') reveal genuine depth, troubleshooting instincts, and design reasoning far better than self-ratings."
     },
     {
@@ -1862,12 +1862,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "In the sample interview question: 'A user cannot open any website but can ping `8.8.8.8`. What do you check next?'—what is the likely culprit?",
       choices: [
+        "The UPS battery is disconnected",
         "DNS resolution (IP connectivity works, so name resolution is likely failing)",
         "The user's printer toner is empty",
-        "RAID 1 mirroring has failed",
-        "The UPS battery is disconnected"
+        "RAID 1 mirroring has failed"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "If pinging an IP (`8.8.8.8`) succeeds while opening websites by domain name fails, DNS is the prime suspect."
     },
     {
@@ -1876,12 +1876,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the core premise of Behavioral Interviewing (§35.1.8)?",
       choices: [
+        "Technical skill is irrelevant if the candidate dresses formally",
         "Past behavior predicts future behavior (e.g., 'Tell me about a time something fell through the cracks. What did you do?')",
         "Written multiple-choice grammar tests predict coding speed",
-        "There is always one strictly memorized 'right' answer",
-        "Technical skill is irrelevant if the candidate dresses formally"
+        "There is always one strictly memorized 'right' answer"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Nontechnical/behavioral interviewing checks teamwork, customer focus, and time management on the premise that past behavior predicts future behavior."
     },
     {
@@ -1915,12 +1915,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the SINGLE MOST IMPORTANT RULE when firing a system administrator (§36.1.1)?",
       choices: [
-        "Follow HR policy—HR knows the legal rules, timing, and required process",
         "Delete the employee's account a week before telling HR",
         "Announce the firing in a public town hall meeting first",
-        "Ask the outgoing SA to disable their own admin accounts"
+        "Ask the outgoing SA to disable their own admin accounts",
+        "Follow HR policy—HR knows the legal rules, timing, and required process"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "The #1 rule in firing an SA is: Follow HR policy. HR guides legal compliance, documentation, confidentiality, and exact timing."
     },
     {
@@ -1929,12 +1929,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "When should a departing/terminated SA's technical access usually be removed (§36.1.1)?",
       choices: [
-        "At the exact same moment the person is informed of the termination",
-        "Three weeks after their last day of work",
         "Only if they fail to return their badge after 30 days",
-        "Before HR has approved the termination"
+        "Before HR has approved the termination",
+        "At the exact same moment the person is informed of the termination",
+        "Three weeks after their last day of work"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "SAs hold the keys to every system, so access removal is coordinated with HR to happen at the exact moment the person is told (and kept strictly need-to-know beforehand)."
     },
     {
@@ -1943,12 +1943,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Under Philippine Labor Law (Labor Code Art. 297; DOLE DO No. 147-15), what are the steps of the Twin-Notice Rule for just-cause termination?",
       choices: [
-        "1. First written notice (specific grounds & facts + chance to explain) → 2. Opportunity to be heard (written response / hearing) → 3. Second written notice (decision & reasons)",
-        "1. Instant termination with zero notice → 2. Email announcement → 3. Exit interview 6 months later",
         "1. Verbal warning → 2. Deleting all user emails → 3. Revoking PRC license",
-        "1. Changing Wi-Fi password → 2. Locking office door"
+        "1. Changing Wi-Fi password → 2. Locking office door",
+        "1. First written notice (specific grounds & facts + chance to explain) → 2. Opportunity to be heard (written response / hearing) → 3. Second written notice (decision & reasons)",
+        "1. Instant termination with zero notice → 2. Email announcement → 3. Exit interview 6 months later"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "Philippine due process for just causes requires the Twin-Notice Rule: (1) 1st notice with specific grounds/facts, (2) opportunity to be heard, and (3) 2nd notice stating the decision and reasons."
     },
     {
@@ -1957,12 +1957,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What are the THREE tiers of access to remove (defense-in-depth) when terminating an SA (§36.1.3–36.1.5)?",
       choices: [
+        "1. Full backup, 2. Incremental, and 3. Differential",
         "1. Physical access (badges, keys, combinations), 2. Remote access (VPN, SSH, RDP, dial-up), and 3. Service access (servers, databases, AD/LDAP, superuser IDs, email, RADIUS)",
         "1. Marketing, 2. Sales, and 3. Accounting",
-        "1. BIOS, 2. Monitor, and 3. Mouse",
-        "1. Full backup, 2. Incremental, and 3. Differential"
+        "1. BIOS, 2. Monitor, and 3. Mouse"
       ],
-      answer: 0,
+      answer: 1,
       explanation: "Each tier (Physical, Remote, Service) is handled separately so any mistake in one tier is caught by the others."
     },
     {
@@ -1985,12 +1985,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Why does a Single Authentication Database (such as Active Directory or LDAP) make firing an SA much safer and easier (§36.1.6, §36.2.1)?",
       choices: [
-        "Disabling ONE account cuts off access everywhere at once, avoiding forgotten local passwords on individual servers",
         "It prevents the terminated employee from ever contacting HR",
         "It eliminates the need to change shared admin passwords",
-        "It automatically changes physical door lock combinations"
+        "It automatically changes physical door lock combinations",
+        "Disabling ONE account cuts off access everywhere at once, avoiding forgotten local passwords on individual servers"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "With centralized authentication (AD/LDAP), disabling one account immediately ends access across integrated services, reducing leftover backdoor accounts."
     },
     {
@@ -1999,12 +1999,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "What is the Golden Rule for handling a departing SA's user account (Page 85), and why?",
       choices: [
-        "'Disable, do not delete'—keep the account disabled for investigation and data recovery",
         "'Delete immediately and wipe all logs'—so no trace remains",
         "'Leave it enabled for 90 days'—in case they want to check email",
-        "'Transfer the username to the next new hire'"
+        "'Transfer the username to the next new hire'",
+        "'Disable, do not delete'—keep the account disabled for investigation and data recovery"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "'Disable, do not delete': disabling blocks login immediately while preserving account metadata, group memberships, and files for investigation or data recovery."
     },
     {
@@ -2013,12 +2013,12 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "Which commands disable `jdelacruz` in Active Directory (PowerShell) and lock/kill sessions on Linux (Page 85)?",
       choices: [
-        "AD: `Disable-ADAccount -Identity jdelacruz`; Linux: `sudo usermod -L -e 1 jdelacruz` and `sudo pkill -KILL -u jdelacruz`",
-        "AD: `Remove-ADUser -Force`; Linux: `rm -rf /home/jdelacruz`",
         "AD: `Add-Printer`; Linux: `lpstat -p`",
-        "AD: `Get-Volume`; Linux: `mdadm --create`"
+        "AD: `Get-Volume`; Linux: `mdadm --create`",
+        "AD: `Disable-ADAccount -Identity jdelacruz`; Linux: `sudo usermod -L -e 1 jdelacruz` and `sudo pkill -KILL -u jdelacruz`",
+        "AD: `Remove-ADUser -Force`; Linux: `rm -rf /home/jdelacruz`"
       ],
-      answer: 0,
+      answer: 2,
       explanation: "PowerShell `Disable-ADAccount` (plus `Get-ADUser ... -Properties MemberOf`) and Linux `usermod -L -e 1` + `pkill -KILL -u` lock the account and terminate active sessions."
     },
     {
@@ -2036,13 +2036,83 @@ const EVONSKI_DATA = {
       type: "mcq",
       question: "How can an SA team detect whether a departing employee planted a back door or logic bomb in system files (§36.2.2)?",
       choices: [
+        "Ask the departing employee to sign a verbal promise",
         "Keep regular file checksums (hashes) with a stored history and compare them against current files to spot and date unauthorized changes",
         "Uninstall all monitoring software before termination",
-        "Switch from RAID 1 to RAID 0",
-        "Ask the departing employee to sign a verbal promise"
+        "Switch from RAID 1 to RAID 0"
+      ],
+      answer: 1,
+      explanation: "Maintaining regular checksums (hashes) of system files and storing their history lets SAs detect tampering and pinpoint when a change occurred."
+    },
+    {
+      id: 151,
+      topic: "ch3-1",
+      type: "mcq",
+      question: "Which match accurately pairs the common monitoring tools in Lesson 1 (Page 21) with their type or typical use?",
+      choices: [
+        "Nagios Core = open-source real-time checks/alerts; Zabbix = open-source real-time & historical SNMP/dashboards; Prometheus + Grafana = time-series metrics & graphs; PRTG = commercial sensor-based monitoring; Windows Event Viewer/PerfMon = built-in single-server logs & counters",
+        "Nagios Core = Windows print spooler; Zabbix = email spam filter; Prometheus + Grafana = RAID controller; PRTG = Apache virtual host; Windows Event Viewer = Linux SSH daemon",
+        "Nagios Core = commercial only; Zabbix = DNS TXT verifier; Prometheus + Grafana = tape backup utility; PRTG = Linux kernel symlink manager",
+        "Nagios Core = backup fire drill script; Zabbix = Active Directory offboarding cmdlet; PRTG = open-source web server"
       ],
       answer: 0,
-      explanation: "Maintaining regular checksums (hashes) of system files and storing their history lets SAs detect tampering and pinpoint when a change occurred."
+      explanation: "Ch. 3 Lesson 1 (p. 21) lists Nagios Core (open source real-time), Zabbix (open source real-time + historical + SNMP), Prometheus + Grafana (time-series + graphs), PRTG (commercial sensor-based), and Windows Event Viewer / Performance Monitor."
+    },
+    {
+      id: 152,
+      topic: "ch3-8",
+      type: "mcq",
+      question: "In the OWASP Top 10:2025 web application security risks (Page 109), what are A04, A05, and A06?",
+      choices: [
+        "A04: Cryptographic Failures; A05: Injection; A06: Insecure Design",
+        "A04: Broken Access Control; A05: Security Misconfiguration; A06: Software Supply Chain Failures",
+        "A04: Authentication Failures; A05: Integrity Failures; A06: Logging Failures",
+        "A04: Open Relay; A05: Peripheral Bridging; A06: Tape Expiration"
+      ],
+      answer: 0,
+      explanation: "OWASP Top 10:2025 lists A04 Cryptographic Failures, A05 Injection, and A06 Insecure Design (following A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures)."
+    },
+    {
+      id: 153,
+      topic: "ch3-8",
+      type: "mcq",
+      question: "In the OWASP Top 10:2025 web application security risks (Page 109), what are A07, A08, A09, and A10?",
+      choices: [
+        "A07: Cryptographic Failures; A08: Injection; A09: Insecure Design; A10: Broken Access Control",
+        "A07: DNS Spoofing; A08: RAID Failure; A09: Alert Fatigue; A10: Printer Jam",
+        "A07: Peer-to-Peer Printing; A08: Hot Spare Failure; A09: Unchecked Email; A10: Missing Symlink",
+        "A07: Authentication Failures; A08: Software or Data Integrity Failures; A09: Security Logging & Alerting Failures; A10: Mishandling of Exceptional Conditions"
+      ],
+      answer: 3,
+      explanation: "OWASP Top 10:2025 concludes with A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging & Alerting Failures, and A10 Mishandling of Exceptional Conditions."
+    },
+    {
+      id: 154,
+      topic: "ch4-2",
+      type: "mcq",
+      question: "Besides having a new employee's computer and ALL accounts ready on Day 1 (§31.1.1), what two onboarding items/actions are recommended to create a great first impression?",
+      choices: [
+        "Letting them install their own unauthorized software + skipping HR coordination",
+        "Assigning them an old departing employee's recycled email address",
+        "A short orientation welcoming them to the network + 'getting started' documentation showing how to log in, print, and get help",
+        "A 200-page kernel manual + disabling their email account for the first week"
+      ],
+      answer: 2,
+      explanation: "§31.1.1 recommends coordinating HR, managers, and SAs so accounts/PC are ready Day 1, giving a short network welcome orientation, and providing 'getting started' docs."
+    },
+    {
+      id: 155,
+      topic: "ch4-3",
+      type: "mcq",
+      question: "How does Lesson 3 (§32.1.2.9–32.1.2.10) recommend dealing with 'human time wasters' versus 'slow bureaucrats'?",
+      choices: [
+        "Avoid talking to both groups and turn off the ticket system",
+        "Coach human time wasters tactfully (involving their manager only if needed); be friendly and patient with slow bureaucrats (be the pleasant person in their day)",
+        "Yell at slow bureaucrats to move faster; ignore human time wasters completely",
+        "Report slow bureaucrats to HR immediately; delegate all your tasks to human time wasters"
+      ],
+      answer: 1,
+      explanation: "§32.1.2.9–32.1.2.10: Coach human time wasters tactfully (involve their manager only if needed), and be friendly and patient with slow bureaucrats—being the pleasant person in their day gets things done faster."
     }
   ],
 

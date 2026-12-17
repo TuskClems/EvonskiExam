@@ -86,6 +86,10 @@
           .replace(/"/g, "&quot;");
       }
 
+      function formatInlineCode(str) {
+        return escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
       function getCatLabel(catId) {
         const c = (EVONSKI_DATA.glossaryCategories || []).find((x) => x.id === catId);
         return c ? c.label : catId;
@@ -143,7 +147,7 @@
               <span class="gl-mod">Lesson ${escapeHtml(g.module)}</span>
             </div>
             <p class="gl-line">
-              <span class="gl-term">${escapeHtml(g.term)}</span><span class="gl-sep">—</span><span class="gl-def">${escapeHtml(g.def)}</span>
+              <span class="gl-term">${formatInlineCode(g.term)}</span><span class="gl-sep">—</span><span class="gl-def">${formatInlineCode(g.def)}</span>
             </p>
           `;
           list.appendChild(card);

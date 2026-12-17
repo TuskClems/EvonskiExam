@@ -98,6 +98,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatInlineCode(str) {
+    return escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
   // ==================== QUIZ ENGINE ====================
   function buildTopicPills() {
     const container = $("topicPills");
@@ -215,7 +219,7 @@
     $("progressFill").style.width = `${Math.round(((state.index + 1) / total) * 100)}%`;
 
     $("qTopicTag").textContent = getTopicName(q.topic);
-    $("qText").textContent = q.question;
+    $("qText").innerHTML = formatInlineCode(q.question);
 
     const isFlagged = state.flaggedIds.includes(q.id);
     const flagBtn = $("flagBtn");
@@ -239,7 +243,7 @@
         btn.classList.add("selected");
       }
 
-      btn.innerHTML = `<span class="choice-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(text)}</span>`;
+      btn.innerHTML = `<span class="choice-letter">${letters[idx] || idx + 1}</span><span>${formatInlineCode(text)}</span>`;
       btn.addEventListener("click", () => handleAnswer(q, idx));
       choicesEl.appendChild(btn);
     });
@@ -250,7 +254,7 @@
       fb.classList.remove("hidden", "correct", "wrong");
       fb.classList.add(isRight ? "correct" : "wrong");
       $("feedbackHeader").textContent = isRight ? "✓ Correct!" : "✗ Not quite — here's why:";
-      $("feedbackText").textContent = q.explanation;
+      $("feedbackText").innerHTML = formatInlineCode(q.explanation);
     } else {
       fb.classList.add("hidden");
     }
@@ -350,10 +354,10 @@
         const item = document.createElement("div");
         item.className = "review-item";
         item.innerHTML = `
-          <p class="review-q">${escapeHtml(q.question)}</p>
-          <p class="review-yours">✗ Your answer: ${escapeHtml(yourAns)}</p>
-          <p class="review-ans">✓ Correct: ${escapeHtml(q.displayChoices[q.correctIndex])}</p>
-          <p class="review-exp">${escapeHtml(q.explanation)}</p>
+          <p class="review-q">${formatInlineCode(q.question)}</p>
+          <p class="review-yours">✗ Your answer: ${formatInlineCode(yourAns)}</p>
+          <p class="review-ans">✓ Correct: ${formatInlineCode(q.displayChoices[q.correctIndex])}</p>
+          <p class="review-exp">${formatInlineCode(q.explanation)}</p>
         `;
         revList.appendChild(item);
       });
@@ -402,8 +406,8 @@
     $("fcCounter").textContent = `Card ${state.fcIndex + 1} of ${total}`;
     $("fcTagFront").textContent = getTopicName(card.topic);
     $("fcTagBack").textContent = getTopicName(card.topic);
-    $("fcFrontText").textContent = card.front;
-    $("fcBackText").textContent = card.back;
+    $("fcFrontText").innerHTML = formatInlineCode(card.front);
+    $("fcBackText").innerHTML = formatInlineCode(card.back);
 
     const known = state.fcKnown.includes(card._id);
     const knownBtn = $("fcKnownBtn");
@@ -468,7 +472,7 @@
       const card = document.createElement("article");
       card.className = "ak-card";
       const choicesHtml = q.choices
-        .map((c, idx) => `<li><strong>${letters[idx] || idx + 1}.</strong> ${escapeHtml(c)}</li>`)
+        .map((c, idx) => `<li><strong>${letters[idx] || idx + 1}.</strong> ${formatInlineCode(c)}</li>`)
         .join("");
 
       card.innerHTML = `
@@ -476,13 +480,13 @@
           <span class="ak-num">Q${q.id}</span>
           <span class="topic-tag">${escapeHtml(getTopicName(q.topic))}</span>
         </div>
-        <p class="ak-question">${escapeHtml(q.question)}</p>
+        <p class="ak-question">${formatInlineCode(q.question)}</p>
         <ul class="ak-choices">${choicesHtml}</ul>
         <details class="ak-dropdown" ${state.akShowAll ? "open" : ""}>
           <summary>Show Answer &amp; Explanation</summary>
           <div class="ak-answer-body">
-            <p class="ak-correct-line">✓ ${letters[q.answer] || q.answer + 1}. ${escapeHtml(q.choices[q.answer])}</p>
-            <p class="ak-explanation">${escapeHtml(q.explanation)}</p>
+            <p class="ak-correct-line">✓ ${letters[q.answer] || q.answer + 1}. ${formatInlineCode(q.choices[q.answer])}</p>
+            <p class="ak-explanation">${formatInlineCode(q.explanation)}</p>
           </div>
         </details>
       `;
@@ -551,7 +555,7 @@
           <span class="gl-mod">Lesson ${escapeHtml(g.module)}</span>
         </div>
         <p class="gl-line">
-          <span class="gl-term">${escapeHtml(g.term)}</span><span class="gl-sep">—</span><span class="gl-def">${escapeHtml(g.def)}</span>
+          <span class="gl-term">${formatInlineCode(g.term)}</span><span class="gl-sep">—</span><span class="gl-def">${formatInlineCode(g.def)}</span>
         </p>
       `;
       list.appendChild(card);

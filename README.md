@@ -11,7 +11,7 @@ Once GitHub Pages is enabled (Settings → Pages → Branch: `main` / `/ (root)`
 - **Standalone Glossary:** **https://tuskclems.github.io/EvonskiExam/glossary.html**
 
 ## Features
-- **150 Exam-Style Questions** (10 per lesson; Practice & Exam modes, Shuffle, Save, and **Drill Missed Questions**)
+- **155 Exam-Style Questions** (10–12 per lesson; Practice & Exam modes, Shuffle, Save, and **Drill Missed Questions**)
 - **60 Tap-to-Flip Flashcards** (4 per lesson) with mastery tracking
 - **🔑 Answers Tab** with collapsible **"Show Answer & Explanation ▾"** dropdowns, search, and lesson filters
 - **📚 Title & Definition Glossary** (100 terms across Protocols/Ports/Commands, Services & Architecture, Management & Leadership, and HR/Security Policies)
