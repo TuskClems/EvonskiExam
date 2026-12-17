@@ -1111,3 +1111,421 @@ code {
 .hidden {
   display: none !important;
 }
+
+/* =====================================================
+   60-Point Mock Exam Simulator & Crossword Styles
+   ===================================================== */
+
+.mock-link {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--tag-color);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mock-link:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Sticky 60-Pt Scoreboard */
+.scoreboard {
+  position: sticky;
+  top: 62px;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+}
+
+.score-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.score-pill strong {
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.score-pill.total-pill {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--tag-color);
+}
+
+.score-pill.total-pill strong {
+  color: var(--tag-color);
+  font-size: 0.94rem;
+}
+
+/* Mock Sub-Header Controls */
+.mock-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.mock-section-head h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.mock-section-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.mcq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Crossword Puzzle */
+.cw-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .cw-layout {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.cw-board-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.cw-active-banner {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.cw-active-banner strong {
+  color: var(--tag-color);
+}
+
+.cw-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.cw-grid {
+  display: grid;
+  gap: 2px;
+  background: var(--border);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+  width: max-content;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.cw-cell {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  background: var(--surface);
+}
+
+@media (min-width: 480px) {
+  .cw-cell {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (min-width: 720px) {
+  .cw-cell {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.cw-cell.black {
+  background: var(--bg);
+}
+
+.cw-cell.active-word {
+  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+}
+
+.cw-cell.active-cell {
+  background: color-mix(in srgb, var(--primary) 42%, var(--surface));
+  outline: 2px solid var(--primary);
+  z-index: 2;
+}
+
+.cw-cell.correct-cell {
+  background: var(--success-soft);
+}
+
+.cw-cell.wrong-cell {
+  background: var(--danger-soft);
+}
+
+.cw-num {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 0.56rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cw-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 0 0;
+  caret-color: var(--primary);
+  outline: none;
+}
+
+.cw-cell.correct-cell .cw-input {
+  color: var(--success);
+}
+
+.cw-cell.wrong-cell .cw-input {
+  color: var(--danger);
+}
+
+.cw-clues-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 560px) and (max-width: 859px) {
+  .cw-clues-wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cw-clue-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.cw-clue-box h3 {
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+  color: var(--tag-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cw-clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cw-clue-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cw-clue-item:hover {
+  border-color: var(--primary);
+}
+
+.cw-clue-item.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.cw-clue-item.solved {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.cw-clue-len {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Lab Exam (Essay) */
+.lab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.lab-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.lab-score-badge {
+  background: var(--primary-soft);
+  color: var(--tag-color);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lab-prompt {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.lab-textarea {
+  width: 100%;
+  min-height: 108px;
+  resize: vertical;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.lab-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.rubric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.rubric-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.rubric-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--success);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.rubric-item.checked {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.lab-model-box {
+  background: color-mix(in srgb, var(--surface-2) 80%, transparent);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}

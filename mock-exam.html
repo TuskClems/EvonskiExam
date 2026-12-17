@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f111a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>60-Point Mock Exam — System &amp; Network Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">60P</span>
+        <div class="brand-text">
+          <h1>60-Point Mock Exam</h1>
+          <p class="brand-sub">MCQ (22) • Crossword (20) • Lab Essay (18)</p>
+        </div>
+      </div>
+      <div class="header-actions" style="display:flex;gap:8px;align-items:center;">
+        <a class="chip-btn back-link" href="index.html">← Quiz</a>
+        <a class="chip-btn glossary-link" href="glossary.html" title="Title &amp; Definition Glossary">📚 Glossary</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Sticky 60-Pt Scoreboard -->
+    <section id="scoreboard" class="scoreboard" aria-label="Mock Exam Scoreboard">
+      <div class="score-pills">
+        <span class="score-pill">Part I (MCQ): <strong id="scoreMcq">0 / 22</strong></span>
+        <span class="score-pill">Part II (Crossword): <strong id="scoreCw">0 / 20</strong></span>
+        <span class="score-pill">Part III (Lab): <strong id="scoreLab">0 / 18</strong></span>
+        <span class="score-pill total-pill">Total: <strong id="scoreTotal">0 / 60</strong></span>
+      </div>
+      <button id="resetAllBtn" class="chip-btn" title="Reset entire 60-point mock exam">↻ Reset</button>
+    </section>
+
+    <!-- PART I: MULTIPLE CHOICE (22 PTS) -->
+    <section id="part1Section">
+      <div class="control-card">
+        <div class="mock-section-head">
+          <div>
+            <h2>Part I — Multiple Choice (22 pts)</h2>
+            <p class="mock-section-sub">12 Ch. 3 + 10 Ch. 4 questions sampled from the 132-item MCQ bank.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="newMcqBtn" class="chip-btn">🔀 New 22-Q Set</button>
+            <button id="gradeMcqBtn" class="btn btn-primary" style="padding:7px 14px;font-size:0.86rem;">Grade Part I</button>
+          </div>
+        </div>
+        <div id="mcqResultBanner" class="feedback-box hidden" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="mcqList" class="mcq-list"></div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
+        <button id="gradeMcqBtnBottom" class="btn btn-primary">Grade Part I</button>
+        <button id="toPart2Btn" class="btn btn-ghost">Next: Part II Crossword →</button>
+      </div>
+    </section>
+
+    <!-- PART II: CROSSWORD PUZZLE (20 PTS) -->
+    <section id="part2Section" class="hidden">
+      <div class="control-card">
+        <div class="mock-section-head">
+          <div>
+            <h2>Part II — Crossword Puzzle (20 pts)</h2>
+            <p id="cwSub" class="mock-section-sub">20 clues (1 pt per complete correct word)</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="cwCheckBtn" class="btn btn-primary" style="padding:7px 14px;font-size:0.86rem;">✓ Check</button>
+            <button id="cwHintBtn" class="chip-btn">💡 Hint 1 Letter</button>
+            <button id="cwRevealBtn" class="chip-btn">👁 Reveal All</button>
+            <button id="cwClearBtn" class="chip-btn">✕ Clear</button>
+          </div>
+        </div>
+        <div id="cwSetPills" class="topic-scroll" aria-label="Choose crossword set">
+          <button class="topic-pill active" data-cw="mixed">Set A: Mixed Ch. 3 &amp; 4</button>
+          <button class="topic-pill" data-cw="ch3">Set B: Ch. 3 Only</button>
+          <button class="topic-pill" data-cw="ch4">Set C: Ch. 4 Only</button>
+        </div>
+      </div>
+
+      <div class="cw-layout">
+        <div class="cw-board-card">
+          <div id="cwActiveClue" class="cw-active-banner">Tap any square or clue to start typing.</div>
+          <div class="cw-scroll">
+            <div id="cwGrid" class="cw-grid" role="grid" aria-label="Crossword grid"></div>
+          </div>
+        </div>
+
+        <div class="cw-clues-wrap">
+          <div class="cw-clue-box">
+            <h3>Across</h3>
+            <ul id="cwAcrossList" class="cw-clue-list"></ul>
+          </div>
+          <div class="cw-clue-box">
+            <h3>Down</h3>
+            <ul id="cwDownList" class="cw-clue-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
+        <button id="toPart3Btn" class="btn btn-ghost">Next: Part III Lab Essay →</button>
+      </div>
+    </section>
+
+    <!-- PART III: LAB EXAM ESSAY (18 PTS) -->
+    <section id="part3Section" class="hidden">
+      <div class="control-card">
+        <div class="mock-section-head">
+          <div>
+            <h2>Part III — Lab Exam / Essay (18 pts)</h2>
+            <p id="labSub" class="mock-section-sub">6 Lab Scenarios (3 Ch. 3 + 3 Ch. 4) × 3 pts rubric = 18 pts.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="newLabSetBtn" class="chip-btn">🔀 New 6-Lab Set</button>
+          </div>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Lab mode" style="width:max-content;">
+          <button id="labModeMockBtn" class="mode-btn active" type="button">Mock 6 Labs (18 pts)</button>
+          <button id="labModeAllBtn" class="mode-btn" type="button">All 15 Labs Study</button>
+        </div>
+      </div>
+
+      <div id="labList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Exam Parts">
+    <button class="nav-item active" data-part="part1">
+      <span class="nav-icon">📝</span>
+      <span class="nav-label">Part I: MCQ (22)</span>
+    </button>
+    <button class="nav-item" data-part="part2">
+      <span class="nav-icon">🧩</span>
+      <span class="nav-label">Part II: Crossword (20)</span>
+    </button>
+    <button class="nav-item" data-part="part3">
+      <span class="nav-icon">💻</span>
+      <span class="nav-label">Part III: Lab (18)</span>
+    </button>
+  </nav>
+
+  <script src="quiz-data.js"></script>
+  <script src="mock-data.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = 'evonski_exam_state_v1';
+      const MOCK_KEY = 'evonski_mock_exam_v1';
+      const $ = (id) => document.getElementById(id);
+
+      const topicMap = new Map((EVONSKI_DATA.topics || []).map((t) => [t.id, t]));
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatInlineCode(str) {
+        return esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+      }
+
+      function shuffleArr(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // Theme Sync
+      function loadTheme() {
+        try {
+          const raw = localStorage.getItem(THEME_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed.theme === 'light' ? 'light' : 'dark';
+        } catch {
+          return 'dark';
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        $('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0f111a' : '#f4f6fb';
+        try {
+          const raw = localStorage.getItem(THEME_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          parsed.theme = theme;
+          localStorage.setItem(THEME_KEY, JSON.stringify(parsed));
+        } catch {}
+      }
+
+      let currentTheme = loadTheme();
+      applyTheme(currentTheme);
+      $('themeToggle').addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(currentTheme);
+      });
+
+      // Mock Exam State
+      function sampleMcqIds() {
+        const allMcq = EVONSKI_DATA.questions.filter((q) => q.type === 'mcq');
+        const ch3 = shuffleArr(allMcq.filter((q) => q.topic.startsWith('ch3-'))).slice(0, 12);
+        const ch4 = shuffleArr(allMcq.filter((q) => q.topic.startsWith('ch4-'))).slice(0, 10);
+        return [...ch3, ...ch4].map((q) => q.id);
+      }
+
+      function sampleLabIds() {
+        const ch3 = shuffleArr(EVONSKI_MOCK.labEssays.filter((l) => l.topic.startsWith('ch3-'))).slice(0, 3);
+        const ch4 = shuffleArr(EVONSKI_MOCK.labEssays.filter((l) => l.topic.startsWith('ch4-'))).slice(0, 3);
+        return [...ch3, ...ch4].map((l) => l.id);
+      }
+
+      function defaultState() {
+        return {
+          activePart: 'part1',
+          mcqIds: sampleMcqIds(),
+          mcqAnswers: {},
+          mcqGraded: false,
+          cwSet: 'mixed',
+          cwEntries: { mixed: {}, ch3: {}, ch4: {} },
+          cwChecked: { mixed: false, ch3: false, ch4: false },
+          labMode: 'mock',
+          labMockIds: sampleLabIds(),
+          labTexts: {},
+          labRubrics: {}
+        };
+      }
+
+      function loadState() {
+        const def = defaultState();
+        try {
+          const raw = localStorage.getItem(MOCK_KEY);
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          return {
+            ...def,
+            ...p,
+            cwEntries: { mixed: {}, ch3: {}, ch4: {}, ...(p.cwEntries || {}) },
+            cwChecked: { mixed: false, ch3: false, ch4: false, ...(p.cwChecked || {}) },
+            mcqIds: Array.isArray(p.mcqIds) && p.mcqIds.length === 22 ? p.mcqIds : def.mcqIds,
+            labMockIds: Array.isArray(p.labMockIds) && p.labMockIds.length === 6 ? p.labMockIds : def.labMockIds
+          };
+        } catch {
+          return def;
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(MOCK_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      // Scoreboard Calculation
+      const qById = new Map(EVONSKI_DATA.questions.map((q) => [q.id, q]));
+
+      function calcMcqScore() {
+        if (!state.mcqGraded) return 0;
+        let pts = 0;
+        for (const id of state.mcqIds) {
+          const q = qById.get(id);
+          if (q && state.mcqAnswers[id] === q.answer) pts++;
+        }
+        return pts;
+      }
+
+      function isClueSolved(setKey, clue) {
+        const entries = state.cwEntries[setKey] || {};
+        const dr = clue.dir === 'down' ? 1 : 0;
+        const dc = clue.dir === 'across' ? 1 : 0;
+        for (let i = 0; i < clue.answer.length; i++) {
+          const k = `${clue.row + dr * i},${clue.col + dc * i}`;
+          if ((entries[k] || '') !== clue.answer[i]) return false;
+        }
+        return true;
+      }
+
+      function calcCwScore() {
+        const puz = EVONSKI_MOCK.crosswords[state.cwSet];
+        if (!puz) return 0;
+        let pts = 0;
+        for (const clue of puz.clues) {
+          if (isClueSolved(state.cwSet, clue)) pts++;
+        }
+        return pts;
+      }
+
+      function calcLabItemScore(labId) {
+        const checks = state.labRubrics[labId] || [false, false, false];
+        return checks.filter(Boolean).length;
+      }
+
+      function calcLabTotalScore() {
+        let pts = 0;
+        for (const id of state.labMockIds) {
+          pts += calcLabItemScore(id);
+        }
+        return pts;
+      }
+
+      function updateScoreboard() {
+        const s1 = calcMcqScore();
+        const s2 = calcCwScore();
+        const s3 = calcLabTotalScore();
+        const total = s1 + s2 + s3;
+        $('scoreMcq').textContent = state.mcqGraded ? `${s1} / 22` : `-- / 22`;
+        $('scoreCw').textContent = `${s2} / 20`;
+        $('scoreLab').textContent = `${s3} / 18`;
+        $('scoreTotal').textContent = `${total} / 60`;
+      }
+
+      // Navigation between Parts
+      function switchPart(part) {
+        state.activePart = part;
+        saveState();
+        $('part1Section').classList.toggle('hidden', part !== 'part1');
+        $('part2Section').classList.toggle('hidden', part !== 'part2');
+        $('part3Section').classList.toggle('hidden', part !== 'part3');
+        document.querySelectorAll('.bottom-nav .nav-item').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.part === part);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.bottom-nav .nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => switchPart(btn.dataset.part));
+      });
+      $('toPart2Btn').addEventListener('click', () => switchPart('part2'));
+      $('toPart3Btn').addEventListener('click', () => switchPart('part3'));
+
+      // =====================================================
+      // PART I: MULTIPLE CHOICE (22 PTS)
+      // =====================================================
+      function renderMcq() {
+        const letters = ['A', 'B', 'C', 'D'];
+        const listEl = $('mcqList');
+        const banner = $('mcqResultBanner');
+
+        if (state.mcqGraded) {
+          const pts = calcMcqScore();
+          const pct = Math.round((pts / 22) * 100);
+          banner.classList.remove('hidden', 'correct', 'wrong');
+          banner.classList.add(pts >= 15 ? 'correct' : 'wrong');
+          banner.innerHTML = `<div class="feedback-title">${pts >= 15 ? '✅' : '📘'} Part I Score: ${pts} / 22 (${pct}%)</div>` +
+            `<p class="feedback-exp">Review missed items below or click <strong>New 22-Q Set</strong> for a fresh sample.</p>`;
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        listEl.innerHTML = state.mcqIds.map((id, idx) => {
+          const q = qById.get(id);
+          if (!q) return '';
+          const topic = topicMap.get(q.topic);
+          const tagLabel = topic ? `${topic.tag} • ${topic.label}` : q.topic;
+          const chosen = state.mcqAnswers[id];
+
+          const choicesHtml = q.choices.map((c, ci) => {
+            let cls = 'choice-btn';
+            if (state.mcqGraded) {
+              if (ci === q.answer) cls += ' correct';
+              else if (chosen === ci) cls += ' wrong';
+            } else if (chosen === ci) {
+              cls += ' selected';
+            }
+            const disabledAttr = state.mcqGraded ? 'disabled' : '';
+            return `<button type="button" class="${cls}" data-qid="${id}" data-ci="${ci}" ${disabledAttr}>
+              <span class="choice-letter">${letters[ci]}</span>
+              <span class="choice-text">${formatInlineCode(c)}</span>
+            </button>`;
+          }).join('');
+
+          const feedbackHtml = state.mcqGraded
+            ? `<div class="feedback-box ${chosen === q.answer ? 'correct' : 'wrong'}">
+                <div class="feedback-title">${chosen === q.answer ? '✅ Correct (+1 pt)' : chosen === undefined ? '⚠️ Unanswered (0 pt)' : '❌ Incorrect (0 pt)'}</div>
+                <p class="feedback-exp">${formatInlineCode(q.explanation)}</p>
+              </div>`
+            : '';
+
+          return `<article class="q-card">
+            <div class="q-card-top">
+              <span class="q-topic-tag">Q${idx + 1}/22 • ${esc(tagLabel)}</span>
+            </div>
+            <h3 class="q-text">${formatInlineCode(q.question)}</h3>
+            <div class="choices-list">${choicesHtml}</div>
+            ${feedbackHtml}
+          </article>`;
+        }).join('');
+
+        listEl.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.mcqGraded) return;
+            const qid = Number(btn.dataset.qid);
+            const ci = Number(btn.dataset.ci);
+            state.mcqAnswers[qid] = ci;
+            saveState();
+            renderMcq();
+          });
+        });
+
+        updateScoreboard();
+      }
+
+      function gradeMcq() {
+        state.mcqGraded = true;
+        saveState();
+        renderMcq();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      $('gradeMcqBtn').addEventListener('click', gradeMcq);
+      $('gradeMcqBtnBottom').addEventListener('click', gradeMcq);
+      $('newMcqBtn').addEventListener('click', () => {
+        state.mcqIds = sampleMcqIds();
+        state.mcqAnswers = {};
+        state.mcqGraded = false;
+        saveState();
+        renderMcq();
+      });
+
+      // =====================================================
+      // PART II: CROSSWORD PUZZLE (20 PTS)
+      // =====================================================
+      let activeCell = { r: 0, c: 0 };
+      let activeDir = 'across';
+
+      function buildCwMeta(puz) {
+        const cellInfo = new Map();
+        puz.clues.forEach((clue) => {
+          const dr = clue.dir === 'down' ? 1 : 0;
+          const dc = clue.dir === 'across' ? 1 : 0;
+          for (let i = 0; i < clue.answer.length; i++) {
+            const r = clue.row + dr * i;
+            const c = clue.col + dc * i;
+            const key = `${r},${c}`;
+            if (!cellInfo.has(key)) cellInfo.set(key, { char: clue.answer[i], num: null, across: null, down: null });
+            const info = cellInfo.get(key);
+            if (i === 0) info.num = clue.num;
+            info[clue.dir] = clue;
+          }
+        });
+        return cellInfo;
+      }
+
+      function getCurrentClue(cellInfo) {
+        const info = cellInfo.get(`${activeCell.r},${activeCell.c}`);
+        if (!info) return null;
+        if (info[activeDir]) return info[activeDir];
+        return info.across || info.down;
+      }
+
+      function ensureValidActiveCell(puz, cellInfo) {
+        const info = cellInfo.get(`${activeCell.r},${activeCell.c}`);
+        if (info) {
+          if (!info[activeDir]) activeDir = info.across ? 'across' : 'down';
+          return;
+        }
+        const first = puz.clues[0];
+        if (first) {
+          activeCell = { r: first.row, c: first.col };
+          activeDir = first.dir;
+        }
+      }
+
+      function focusCell(r, c) {
+        const input = document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);
+        if (input) input.focus();
+      }
+
+      function renderCrossword() {
+        const puz = EVONSKI_MOCK.crosswords[state.cwSet];
+        const cellInfo = buildCwMeta(puz);
+        ensureValidActiveCell(puz, cellInfo);
+
+        $('cwSub').textContent = `${puz.title} — ${puz.subtitle}`;
+        $('cwSetPills').querySelectorAll('.topic-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cw === state.cwSet);
+        });
+
+        const curClue = getCurrentClue(cellInfo);
+        if (curClue) {
+          $('cwActiveClue').innerHTML = `<strong>${curClue.num} ${curClue.dir.toUpperCase()} (${curClue.answer.length}):</strong> ${formatInlineCode(curClue.clue)}`;
+        }
+
+        const activeWordKeys = new Set();
+        if (curClue) {
+          const dr = curClue.dir === 'down' ? 1 : 0;
+          const dc = curClue.dir === 'across' ? 1 : 0;
+          for (let i = 0; i < curClue.answer.length; i++) {
+            activeWordKeys.add(`${curClue.row + dr * i},${curClue.col + dc * i}`);
+          }
+        }
+
+        const entries = state.cwEntries[state.cwSet] || {};
+        const checked = !!state.cwChecked[state.cwSet];
+        const gridEl = $('cwGrid');
+        gridEl.style.gridTemplateColumns = `repeat(${puz.cols}, auto)`;
+
+        let gridHtml = '';
+        for (let r = 0; r < puz.rows; r++) {
+          for (let c = 0; c < puz.cols; c++) {
+            const k = `${r},${c}`;
+            const info = cellInfo.get(k);
+            if (!info) {
+              gridHtml += `<div class="cw-cell black" aria-hidden="true"></div>`;
+              continue;
+            }
+            const val = entries[k] || '';
+            let cls = 'cw-cell';
+            if (r === activeCell.r && c === activeCell.c) cls += ' active-cell';
+            else if (activeWordKeys.has(k)) cls += ' active-word';
+            if (checked && val) {
+              cls += val === info.char ? ' correct-cell' : ' wrong-cell';
+            }
+            gridHtml += `<div class="${cls}" data-r="${r}" data-c="${c}">
+              ${info.num ? `<span class="cw-num">${info.num}</span>` : ''}
+              <input class="cw-input" type="text" maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"
+                data-r="${r}" data-c="${c}" value="${esc(val)}" aria-label="Row ${r + 1} Column ${c + 1}" />
+            </div>`;
+          }
+        }
+        gridEl.innerHTML = gridHtml;
+
+        // Render Clue Lists
+        const renderClueList = (dir) => puz.clues
+          .filter((cl) => cl.dir === dir)
+          .map((cl) => {
+            const isAct = curClue && curClue.num === cl.num && curClue.dir === cl.dir;
+            const solved = isClueSolved(state.cwSet, cl);
+            return `<li>
+              <button type="button" class="cw-clue-item ${isAct ? 'active' : ''} ${solved ? 'solved' : ''}" data-num="${cl.num}" data-dir="${cl.dir}">
+                <span><strong>${cl.num}.</strong> ${formatInlineCode(cl.clue)}</span>
+                <span class="cw-clue-len">(${cl.answer.length})</span>
+              </button>
+            </li>`;
+          }).join('');
+
+        $('cwAcrossList').innerHTML = renderClueList('across');
+        $('cwDownList').innerHTML = renderClueList('down');
+
+        // Wire Clue Clicks
+        document.querySelectorAll('.cw-clue-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const num = Number(btn.dataset.num);
+            const dir = btn.dataset.dir;
+            const clue = puz.clues.find((x) => x.num === num && x.dir === dir);
+            if (!clue) return;
+            activeDir = dir;
+            const dr = dir === 'down' ? 1 : 0;
+            const dc = dir === 'across' ? 1 : 0;
+            let target = { r: clue.row, c: clue.col };
+            for (let i = 0; i < clue.answer.length; i++) {
+              const rr = clue.row + dr * i;
+              const cc = clue.col + dc * i;
+              if (!entries[`${rr},${cc}`]) { target = { r: rr, c: cc }; break; }
+            }
+            activeCell = target;
+            renderCrossword();
+            focusCell(activeCell.r, activeCell.c);
+          });
+        });
+
+        // Wire Grid Inputs
+        gridEl.querySelectorAll('.cw-input').forEach((inp) => {
+          const r = Number(inp.dataset.r);
+          const c = Number(inp.dataset.c);
+
+          inp.addEventListener('pointerdown', () => {
+            const info = cellInfo.get(`${r},${c}`);
+            if (!info) return;
+            if (activeCell.r === r && activeCell.c === c) {
+              if (info.across && info.down) activeDir = activeDir === 'across' ? 'down' : 'across';
+            } else {
+              activeCell = { r, c };
+              if (!info[activeDir]) activeDir = info.across ? 'across' : 'down';
+            }
+            setTimeout(() => {
+              renderCrossword();
+              focusCell(activeCell.r, activeCell.c);
+            }, 0);
+          });
+
+          inp.addEventListener('input', () => {
+            const raw = inp.value.toUpperCase().replace(/[^A-Z]/g, '');
+            const letter = raw.slice(-1);
+            const k = `${r},${c}`;
+            if (letter) {
+              state.cwEntries[state.cwSet][k] = letter;
+              state.cwChecked[state.cwSet] = false;
+              const cur = getCurrentClue(cellInfo);
+              if (cur) {
+                const dr = cur.dir === 'down' ? 1 : 0;
+                const dc = cur.dir === 'across' ? 1 : 0;
+                const nr = r + dr, nc = c + dc;
+                if (cellInfo.has(`${nr},${nc}`) && (nr < cur.row + dr * cur.answer.length) && (nc < cur.col + dc * cur.answer.length)) {
+                  activeCell = { r: nr, c: nc };
+                }
+              }
+            } else {
+              delete state.cwEntries[state.cwSet][k];
+            }
+            saveState();
+            renderCrossword();
+            focusCell(activeCell.r, activeCell.c);
+          });
+
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace') {
+              const k = `${r},${c}`;
+              if (state.cwEntries[state.cwSet][k]) {
+                delete state.cwEntries[state.cwSet][k];
+                saveState();
+                renderCrossword();
+                focusCell(r, c);
+              } else {
+                const cur = getCurrentClue(cellInfo);
+                if (cur) {
+                  const dr = cur.dir === 'down' ? 1 : 0;
+                  const dc = cur.dir === 'across' ? 1 : 0;
+                  const pr = r - dr, pc = c - dc;
+                  if (pr >= cur.row && pc >= cur.col && cellInfo.has(`${pr},${pc}`)) {
+                    delete state.cwEntries[state.cwSet][`${pr},${pc}`];
+                    activeCell = { r: pr, c: pc };
+                    saveState();
+                    renderCrossword();
+                    focusCell(pr, pc);
+                  }
+                }
+              }
+              e.preventDefault();
+            } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+              const dMap = { ArrowUp: [-1, 0, 'down'], ArrowDown: [1, 0, 'down'], ArrowLeft: [0, -1, 'across'], ArrowRight: [0, 1, 'across'] };
+              const [dr, dc, ndir] = dMap[e.key];
+              const nr = r + dr, nc = c + dc;
+              if (cellInfo.has(`${nr},${nc}`)) {
+                activeCell = { r: nr, c: nc };
+                if (cellInfo.get(`${nr},${nc}`)[ndir]) activeDir = ndir;
+                renderCrossword();
+                focusCell(nr, nc);
+              }
+              e.preventDefault();
+            }
+          });
+        });
+
+        updateScoreboard();
+      }
+
+      $('cwSetPills').querySelectorAll('.topic-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cwSet = btn.dataset.cw;
+          const first = EVONSKI_MOCK.crosswords[state.cwSet].clues[0];
+          activeCell = { r: first.row, c: first.col };
+          activeDir = first.dir;
+          saveState();
+          renderCrossword();
+        });
+      });
+
+      $('cwCheckBtn').addEventListener('click', () => {
+        state.cwChecked[state.cwSet] = true;
+        saveState();
+        renderCrossword();
+      });
+
+      $('cwHintBtn').addEventListener('click', () => {
+        const puz = EVONSKI_MOCK.crosswords[state.cwSet];
+        const cellInfo = buildCwMeta(puz);
+        const cur = getCurrentClue(cellInfo);
+        const entries = state.cwEntries[state.cwSet];
+        let revealed = false;
+
+        if (cur) {
+          const dr = cur.dir === 'down' ? 1 : 0;
+          const dc = cur.dir === 'across' ? 1 : 0;
+          for (let i = 0; i < cur.answer.length; i++) {
+            const rr = cur.row + dr * i, cc = cur.col + dc * i;
+            const k = `${rr},${cc}`;
+            if (entries[k] !== cur.answer[i]) {
+              entries[k] = cur.answer[i];
+              activeCell = { r: rr, c: cc };
+              revealed = true;
+              break;
+            }
+          }
+        }
+        if (!revealed) {
+          for (const [k, info] of cellInfo.entries()) {
+            if (entries[k] !== info.char) {
+              entries[k] = info.char;
+              const [rr, cc] = k.split(',').map(Number);
+              activeCell = { r: rr, c: cc };
+              break;
+            }
+          }
+        }
+        saveState();
+        renderCrossword();
+      });
+
+      $('cwRevealBtn').addEventListener('click', () => {
+        const puz = EVONSKI_MOCK.crosswords[state.cwSet];
+        const cellInfo = buildCwMeta(puz);
+        for (const [k, info] of cellInfo.entries()) {
+          state.cwEntries[state.cwSet][k] = info.char;
+        }
+        state.cwChecked[state.cwSet] = true;
+        saveState();
+        renderCrossword();
+      });
+
+      $('cwClearBtn').addEventListener('click', () => {
+        state.cwEntries[state.cwSet] = {};
+        state.cwChecked[state.cwSet] = false;
+        saveState();
+        renderCrossword();
+      });
+
+      // =====================================================
+      // PART III: LAB EXAM ESSAY (18 PTS)
+      // =====================================================
+      function renderLabs() {
+        const isMock = state.labMode === 'mock';
+        $('labModeMockBtn').classList.toggle('active', isMock);
+        $('labModeAllBtn').classList.toggle('active', !isMock);
+        $('newLabSetBtn').classList.toggle('hidden', !isMock);
+        $('labSub').textContent = isMock
+          ? '6 Lab Scenarios (3 Ch. 3 + 3 Ch. 4) × 3 pts rubric = 18 pts.'
+          : 'All 15 Lesson Labs (8 Ch. 3 + 7 Ch. 4). Scoreboard tracks your 6 Mock Labs (/ 18).';
+
+        const labs = isMock
+          ? state.labMockIds.map((id) => EVONSKI_MOCK.labEssays.find((l) => l.id === id)).filter(Boolean)
+          : EVONSKI_MOCK.labEssays;
+
+        $('labList').innerHTML = labs.map((lab, idx) => {
+          const pts = calcLabItemScore(lab.id);
+          const checks = state.labRubrics[lab.id] || [false, false, false];
+          const text = state.labTexts[lab.id] || '';
+          const topic = topicMap.get(lab.topic);
+          const tagLabel = topic ? topic.tag : lab.topic;
+          const isMockMember = state.labMockIds.includes(lab.id);
+
+          const rubricHtml = lab.rubric.map((rText, ri) => `
+            <label class="rubric-item ${checks[ri] ? 'checked' : ''}">
+              <input type="checkbox" data-labid="${lab.id}" data-ri="${ri}" ${checks[ri] ? 'checked' : ''} />
+              <span><strong>+1 pt:</strong> ${formatInlineCode(rText)}</span>
+            </label>
+          `).join('');
+
+          return `<article class="lab-card">
+            <div class="lab-header">
+              <div>
+                <span class="q-topic-tag">${esc(tagLabel)}${!isMock && isMockMember ? ' • IN MOCK SET' : ''}</span>
+                <h3 class="lab-title" style="margin-top:4px;">${isMock ? `Lab ${idx + 1}/6 — ` : ''}${esc(lab.title)}</h3>
+              </div>
+              <span class="lab-score-badge">${pts} / 3 pts</span>
+            </div>
+            <p class="lab-prompt">${formatInlineCode(lab.prompt)}</p>
+            <textarea class="lab-textarea" data-labid="${lab.id}" placeholder="Write your commands, architecture, or policy steps here before checking the 3-pt rubric...">${esc(text)}</textarea>
+            <details class="ak-dropdown">
+              <summary>Show 3-Pt Rubric &amp; Model Answer (${pts}/3 pts checked)</summary>
+              <div class="ak-answer-body">
+                <div class="rubric-list">${rubricHtml}</div>
+                <div class="lab-model-box">
+                  <strong>Model Answer:</strong><br/>
+                  ${formatInlineCode(lab.modelAnswer)}
+                </div>
+              </div>
+            </details>
+          </article>`;
+        }).join('');
+
+        $('labList').querySelectorAll('.lab-textarea').forEach((ta) => {
+          ta.addEventListener('input', () => {
+            state.labTexts[Number(ta.dataset.labid)] = ta.value;
+            saveState();
+          });
+        });
+
+        $('labList').querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const lid = Number(cb.dataset.labid);
+            const ri = Number(cb.dataset.ri);
+            const arr = state.labRubrics[lid] ? state.labRubrics[lid].slice() : [false, false, false];
+            arr[ri] = cb.checked;
+            state.labRubrics[lid] = arr;
+            saveState();
+            const label = cb.closest('.rubric-item');
+            if (label) label.classList.toggle('checked', cb.checked);
+            const card = cb.closest('.lab-card');
+            const newPts = calcLabItemScore(lid);
+            if (card) {
+              const badge = card.querySelector('.lab-score-badge');
+              const sum = card.querySelector('details summary');
+              if (badge) badge.textContent = `${newPts} / 3 pts`;
+              if (sum) sum.textContent = `Show 3-Pt Rubric & Model Answer (${newPts}/3 pts checked)`;
+            }
+            updateScoreboard();
+          });
+        });
+
+        updateScoreboard();
+      }
+
+      $('labModeMockBtn').addEventListener('click', () => {
+        state.labMode = 'mock';
+        saveState();
+        renderLabs();
+      });
+      $('labModeAllBtn').addEventListener('click', () => {
+        state.labMode = 'all';
+        saveState();
+        renderLabs();
+      });
+      $('newLabSetBtn').addEventListener('click', () => {
+        state.labMockIds = sampleLabIds();
+        saveState();
+        renderLabs();
+      });
+
+      // Reset All
+      $('resetAllBtn').addEventListener('click', () => {
+        state = defaultState();
+        saveState();
+        renderMcq();
+        renderCrossword();
+        renderLabs();
+        switchPart('part1');
+      });
+
+      // Initial Render
+      renderMcq();
+      renderCrossword();
+      renderLabs();
+      switchPart(state.activePart || 'part1');
+    })();
+  </script>
+</body>
+</html>
