@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f111a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SysAdmin Glossary — Protocols, Services, Management &amp; HR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">SNA</span>
+        <div class="brand-text">
+          <h1>Title &amp; Definition Glossary</h1>
+          <p id="glHeaderSub" class="brand-sub">Protocols • Services • Management • HR</p>
+        </div>
+      </div>
+      <div class="header-actions" style="display:flex;gap:8px;align-items:center;">
+        <a class="chip-btn back-link" href="index.html">← Quiz</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" style="padding-bottom: 32px;">
+    <div class="control-card">
+      <div class="mode-row">
+        <input
+          id="glSearch"
+          class="search-input"
+          type="search"
+          placeholder="Search protocol, port, command, management term..."
+          aria-label="Search glossary"
+        />
+      </div>
+      <div id="glCatPills" class="topic-scroll" aria-label="Filter glossary by category"></div>
+    </div>
+
+    <p id="glCount" class="ak-count">Loading terms...</p>
+    <div id="glossaryList" class="gl-list"></div>
+  </main>
+
+  <script src="quiz-data.js"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "evonski_exam_state_v1";
+      let theme = "dark";
+      let activeCat = "all";
+      let query = "";
+
+      const $ = (id) => document.getElementById(id);
+
+      function loadTheme() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          if (saved.theme) theme = saved.theme;
+        } catch (_) {}
+      }
+
+      function saveTheme() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          saved.theme = theme;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        } catch (_) {}
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme);
+        $("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0f111a" : "#f4f6fb");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getCatLabel(catId) {
+        const c = (EVONSKI_DATA.glossaryCategories || []).find((x) => x.id === catId);
+        return c ? c.label : catId;
+      }
+
+      function buildPills() {
+        const container = $("glCatPills");
+        const all = EVONSKI_DATA.glossary || [];
+        const pills = [
+          { id: "all", label: `All (${all.length})` },
+          ...(EVONSKI_DATA.glossaryCategories || []).map((c) => ({
+            id: c.id,
+            label: `${c.label} (${all.filter((g) => g.category === c.id).length})`
+          }))
+        ];
+        container.innerHTML = "";
+        pills.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.className = "topic-pill" + (activeCat === p.id ? " active" : "");
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => {
+            activeCat = p.id;
+            buildPills();
+            render();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function render() {
+        const all = EVONSKI_DATA.glossary || [];
+        let items = all;
+        if (activeCat !== "all") items = items.filter((g) => g.category === activeCat);
+        const q = query.trim().toLowerCase();
+        if (q) {
+          items = items.filter(
+            (g) =>
+              g.term.toLowerCase().includes(q) ||
+              g.def.toLowerCase().includes(q) ||
+              g.module.toLowerCase().includes(q)
+          );
+        }
+
+        $("glHeaderSub").textContent = `${all.length} Essential Terms • Ch. 3 & 4`;
+        $("glCount").textContent = `Showing ${items.length} of ${all.length} terms`;
+
+        const list = $("glossaryList");
+        list.innerHTML = "";
+        items.forEach((g) => {
+          const card = document.createElement("article");
+          card.className = "gl-card";
+          card.innerHTML = `
+            <div class="gl-card-top">
+              <span class="topic-tag">${escapeHtml(getCatLabel(g.category))}</span>
+              <span class="gl-mod">Lesson ${escapeHtml(g.module)}</span>
+            </div>
+            <p class="gl-line">
+              <span class="gl-term">${escapeHtml(g.term)}</span><span class="gl-sep">—</span><span class="gl-def">${escapeHtml(g.def)}</span>
+            </p>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      $("themeToggle").addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveTheme();
+      });
+
+      $("glSearch").addEventListener("input", (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      const scrollEl = $("glCatPills");
+      scrollEl.addEventListener(
+        "wheel",
+        (e) => {
+          if (scrollEl.scrollWidth > scrollEl.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            scrollEl.scrollLeft += e.deltaY;
+          }
+        },
+        { passive: false }
+      );
+
+      loadTheme();
+      applyTheme();
+      buildPills();
+      render();
+    })();
+  </script>
+</body>
+</html>
