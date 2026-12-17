@@ -4,7 +4,7 @@
 const EVONSKI_DATA = {
   meta: {
     title: "System & Network Admin — Ch. 3 & 4",
-    subtitle: "155 Questions • 60 Flashcards • 100 Glossary Terms",
+    subtitle: "190 Questions (MCQ, Mod. T/F, ID, T/F) • 60 Cards • 100 Terms",
     sources: [
       "Chapter 3 Providing Services.pdf (114 pages)",
       "Chapter 4 Management Practices.pdf (88 pages)"
@@ -2113,6 +2113,355 @@ const EVONSKI_DATA = {
       ],
       answer: 1,
       explanation: "§32.1.2.9–32.1.2.10: Coach human time wasters tactfully (involve their manager only if needed), and be friendly and patient with slow bureaucrats—being the pleasant person in their day gets things done faster."
+    },
+
+    // ==================== MODIFIED TRUE OR FALSE (Q156–Q170) ====================
+    {
+      id: 156,
+      topic: "ch3-1",
+      type: "mtf",
+      question: "SNMP uses UDP port 161 for agent-initiated <u>TRAP</u> alerts.",
+      underlined: "TRAP",
+      isTrue: false,
+      acceptedAnswers: ["get set", "get/set", "get and set", "polling", "get", "set"],
+      correctReplacement: "GET/SET (polling)",
+      explanation: "FALSE — Replace with 'GET/SET'. SNMP uses UDP port 161 for manager-initiated GET/SET polling and UDP port 162 for agent-initiated TRAP alerts."
+    },
+    {
+      id: 157,
+      topic: "ch3-1",
+      type: "mtf",
+      question: "<u>Metamonitoring</u> is the practice of monitoring the monitoring system itself with a separate check.",
+      underlined: "Metamonitoring",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! Metamonitoring (§22.2.7) checks the master monitoring system itself so a dead monitor does not create false silence."
+    },
+    {
+      id: 158,
+      topic: "ch3-2",
+      type: "mtf",
+      question: "<u>POP3</u> keeps email messages on the server so multiple devices stay synchronized.",
+      underlined: "POP3",
+      isTrue: false,
+      acceptedAnswers: ["imap", "imaps"],
+      correctReplacement: "IMAP",
+      explanation: "FALSE — Replace with 'IMAP'. IMAP (ports 143/993) keeps mail on the server synced across devices, whereas POP3 downloads to one device."
+    },
+    {
+      id: 159,
+      topic: "ch3-2",
+      type: "mtf",
+      question: "When rolling out DMARC, the recommended starting policy is <u>`p=none`</u> so admins can review reports before enforcing quarantine or reject.",
+      underlined: "p=none",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! Starting DMARC with `p=none` lets SAs monitor aggregate reports (`rua=`) before tightening to `quarantine` or `reject`."
+    },
+    {
+      id: 160,
+      topic: "ch3-3",
+      type: "mtf",
+      question: "Adding a <u>second desktop printer</u> eliminates the single point of failure in a Central Funnel print architecture.",
+      underlined: "second desktop printer",
+      isTrue: false,
+      acceptedAnswers: ["second spooler", "second print server", "redundant spooler", "backup spooler", "another spooler"],
+      correctReplacement: "second spooler (print server)",
+      explanation: "FALSE — Replace with 'second spooler'. A Central Funnel print server is a single point of failure, mitigated by adding a second spooler."
+    },
+    {
+      id: 161,
+      topic: "ch3-4",
+      type: "mtf",
+      question: "<u>RAID 5</u> uses double distributed parity and can survive two simultaneous disk failures.",
+      underlined: "RAID 5",
+      isTrue: false,
+      acceptedAnswers: ["raid 6", "raid6"],
+      correctReplacement: "RAID 6",
+      explanation: "FALSE — Replace with 'RAID 6'. RAID 5 survives only 1 disk failure; RAID 6 uses double distributed parity to survive 2 disk failures."
+    },
+    {
+      id: 162,
+      topic: "ch3-5",
+      type: "mtf",
+      question: "Under NIST SP 800-34, <u>RPO</u> measures the maximum acceptable age or amount of data you can afford to lose.",
+      underlined: "RPO",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! RPO (Recovery Point Objective) defines maximum tolerable data loss/age, while RTO defines maximum tolerable downtime."
+    },
+    {
+      id: 163,
+      topic: "ch3-6",
+      type: "mtf",
+      question: "When outsourcing remote connectivity to an ISP, an organization must NEVER outsource <u>bandwidth</u>.",
+      underlined: "bandwidth",
+      isTrue: false,
+      acceptedAnswers: ["authentication", "auth", "central authentication"],
+      correctReplacement: "authentication",
+      explanation: "FALSE — Replace with 'authentication'. You can outsource network access/bandwidth, but NEVER outsource authentication (§27.1.5)."
+    },
+    {
+      id: 164,
+      topic: "ch3-7",
+      type: "mtf",
+      question: "Restricting who may contribute packages to a software depot prevents attackers from planting a <u>Trojan horse</u> under a familiar program name.",
+      underlined: "Trojan horse",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! §28.1.3 warns that open depot contributions let attackers or careless users plant a Trojan horse under a trusted program name."
+    },
+    {
+      id: 165,
+      topic: "ch3-8",
+      type: "mtf",
+      question: "In Limoncelli's Chapter 29 framing, <u>Horizontal</u> scaling separates the web, application, and database layers onto specialized tiers.",
+      underlined: "Horizontal",
+      isTrue: false,
+      acceptedAnswers: ["vertical", "vertical scaling"],
+      correctReplacement: "Vertical",
+      explanation: "FALSE — Replace with 'Vertical'. Ch. 29 defines Vertical scaling as separating layers (web, app, DB) and Horizontal scaling as replicating identical web servers."
+    },
+    {
+      id: 166,
+      topic: "ch4-1",
+      type: "mtf",
+      question: "When IT reports to the <u>CFO</u>, IT is typically viewed as a profit-linked investment rather than an overhead cost center.",
+      underlined: "CFO",
+      isTrue: false,
+      acceptedAnswers: ["cto", "chief technology officer"],
+      correctReplacement: "CTO",
+      explanation: "FALSE — Replace with 'CTO'. Under a CTO, IT is treated as an investment; under a CFO/COO, IT is often viewed as a cost to reduce."
+    },
+    {
+      id: 167,
+      topic: "ch4-2",
+      type: "mtf",
+      question: "A <u>System Advocate</u> proactively investigates the real need behind a customer's request instead of blindly obeying literal instructions.",
+      underlined: "System Advocate",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! A System Advocate solves problems proactively and finds the root cause (unlike a reactive System Clerk)."
+    },
+    {
+      id: 168,
+      topic: "ch4-3",
+      type: "mtf",
+      question: "In Active Listening, <u>Mirroring</u> means naming the speaker's emotion (e.g., 'You sound frustrated') to calm an emotional person.",
+      underlined: "Mirroring",
+      isTrue: false,
+      acceptedAnswers: ["reflection"],
+      correctReplacement: "Reflection",
+      explanation: "FALSE — Replace with 'Reflection'. Reflection names the feeling; Mirroring repeats what you heard in your own words."
+    },
+    {
+      id: 169,
+      topic: "ch4-4",
+      type: "mtf",
+      question: "In the Impact vs. Effort Matrix, a <u>big impact, big effort</u> task should be prioritized ahead of a small impact, small effort task.",
+      underlined: "big impact, big effort",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! Always choose biggest impact over least effort: Big impact/big effort is Priority #2, ahead of Small impact/small effort (#3)."
+    },
+    {
+      id: 170,
+      topic: "ch4-7",
+      type: "mtf",
+      question: "The golden rule when offboarding a departing SA's user account is <u>\"Disable, do not delete\"</u> so data and logs remain intact for investigation or recovery.",
+      underlined: "\"Disable, do not delete\"",
+      isTrue: true,
+      acceptedAnswers: ["true"],
+      correctReplacement: "",
+      explanation: "TRUE! Disabling blocks login immediately while preserving account metadata, group memberships, and files for investigation or data recovery."
+    },
+
+    // ==================== IDENTIFICATION (Q171–Q190) ====================
+    {
+      id: 171,
+      topic: "ch3-1",
+      type: "id",
+      question: "Identify the standard protocol (acronym or full name) for monitoring network devices using Manager, Agent, MIB, and OIDs over UDP 161/162.",
+      acceptedAnswers: ["snmp", "simple network management protocol"],
+      correctDisplay: "SNMP (Simple Network Management Protocol)",
+      explanation: "Ch. 3 Lesson 1 (§22.1.2.1): SNMP (Simple Network Management Protocol) uses UDP 161 (GET/SET) and UDP 162 (TRAP)."
+    },
+    {
+      id: 172,
+      topic: "ch3-1",
+      type: "id",
+      question: "Identify the written rule defining how long an unresolved alert may persist before notifying a backup SA, team lead, and manager.",
+      acceptedAnswers: ["escalation policy", "escalation"],
+      correctDisplay: "Escalation Policy",
+      explanation: "Ch. 3 Lesson 1 (§22.1.2.3): An Escalation Policy sets the timeline for escalating unresolved alerts."
+    },
+    {
+      id: 173,
+      topic: "ch3-2",
+      type: "id",
+      question: "Identify the DNS TXT email-authentication record (RFC 7208) that lists which mail servers are authorized to send mail for a domain.",
+      acceptedAnswers: ["spf", "sender policy framework"],
+      correctDisplay: "SPF (Sender Policy Framework)",
+      explanation: "Ch. 3 Lesson 2 (§23.1.5): SPF (RFC 7208) publishes authorized sending servers in DNS TXT records."
+    },
+    {
+      id: 174,
+      topic: "ch3-2",
+      type: "id",
+      question: "Identify the Philippine law (RA number or title) governing organizational email privacy policies, overseen by the National Privacy Commission.",
+      acceptedAnswers: ["ra 10173", "republic act 10173", "10173", "data privacy act of 2012", "data privacy act"],
+      correctDisplay: "RA 10173 (Data Privacy Act of 2012)",
+      explanation: "Ch. 3 Lesson 2 cites RA 10173 (Data Privacy Act of 2012)."
+    },
+    {
+      id: 175,
+      topic: "ch3-3",
+      type: "id",
+      question: "Identify the Linux printing system configured via `lpadmin` and `-m everywhere` (IPP Everywhere).",
+      acceptedAnswers: ["cups", "common unix printing system"],
+      correctDisplay: "CUPS (Common UNIX Printing System)",
+      explanation: "Ch. 3 Lesson 3 uses CUPS (`sudo apt install cups`, `lpadmin`, `lpstat -p`, `cancel -a`)."
+    },
+    {
+      id: 176,
+      topic: "ch3-4",
+      type: "id",
+      question: "Identify the storage architecture using a dedicated high-speed, low-latency network to give servers raw block LUNs via Fibre Channel or iSCSI.",
+      acceptedAnswers: ["san", "storage area network", "storage-area network"],
+      correctDisplay: "SAN (Storage-Area Network)",
+      explanation: "Ch. 3 Lesson 4 (§25.1.1): SAN delivers block storage (LUNs) over a dedicated Fibre Channel or iSCSI network."
+    },
+    {
+      id: 177,
+      topic: "ch3-4",
+      type: "id",
+      question: "Identify the extra unused disk installed in a RAID array that automatically takes over and rebuilds when an active disk fails.",
+      acceptedAnswers: ["hot spare", "hotspare"],
+      correctDisplay: "Hot Spare",
+      explanation: "Ch. 3 Lesson 4 (§25.1.1.2): A hot spare sits idle and automatically rebuilds the array on disk failure."
+    },
+    {
+      id: 178,
+      topic: "ch3-5",
+      type: "id",
+      question: "Identify the NIST SP 800-34 metric defining the maximum time a system may be down before service must be restored.",
+      acceptedAnswers: ["rto", "recovery time objective"],
+      correctDisplay: "RTO (Recovery Time Objective)",
+      explanation: "Ch. 3 Lesson 5: RTO is the maximum tolerable downtime until recovery (while RPO is maximum tolerable data age/loss)."
+    },
+    {
+      id: 179,
+      topic: "ch3-5",
+      type: "id",
+      question: "Identify the backup type that copies only changes since the LAST backup of any type (shortest backup time, slowest restore).",
+      acceptedAnswers: ["incremental", "incremental backup"],
+      correctDisplay: "Incremental Backup",
+      explanation: "Ch. 3 Lesson 5 (§26.1.5): Incremental backups copy changes since the last backup of any type, requiring the last full plus EVERY incremental to restore."
+    },
+    {
+      id: 180,
+      topic: "ch3-6",
+      type: "id",
+      question: "Identify the default Windows Remote Desktop (RDP) port number that must NEVER be exposed directly to the Internet.",
+      acceptedAnswers: ["3389", "port 3389", "tcp 3389"],
+      correctDisplay: "Port 3389",
+      explanation: "Ch. 3 Lesson 6: Never expose RDP (TCP port 3389) directly to the Internet; place it behind VPN or trusted networks."
+    },
+    {
+      id: 181,
+      topic: "ch3-7",
+      type: "id",
+      question: "Identify the Linux command (with flags) used to atomically update a symbolic link in `/sw/bin` when switching or rolling back software depot versions.",
+      acceptedAnswers: ["ln -sfn", "ln"],
+      correctDisplay: "ln -sfn",
+      explanation: "Ch. 3 Lesson 7 (§28.1.6): `ln -sfn ../perl-5.10.0/bin/perl /sw/bin/perl` updates the symlink cleanly."
+    },
+    {
+      id: 182,
+      topic: "ch3-8",
+      type: "id",
+      question: "Identify the web role responsible for managing site CONTENT and policy (like a newspaper editor), distinct from the Web System Administrator.",
+      acceptedAnswers: ["webmaster"],
+      correctDisplay: "Webmaster",
+      explanation: "Ch. 3 Lesson 8 (§29.1.2): The Webmaster manages content and policy, while the Web SA manages the server machinery."
+    },
+    {
+      id: 183,
+      topic: "ch3-8",
+      type: "id",
+      question: "Identify the free certificate authority named in Lesson 8 for obtaining TLS certificates to enable HTTPS.",
+      acceptedAnswers: ["lets encrypt", "let's encrypt", "letsencrypt"],
+      correctDisplay: "Let's Encrypt",
+      explanation: "Ch. 3 Lesson 8 (§29.1.7) specifically cites Let's Encrypt for free HTTPS/TLS certificates."
+    },
+    {
+      id: 184,
+      topic: "ch4-1",
+      type: "id",
+      question: "Identify the short-term external experts hired for a specific project (e.g., designing a scalable service), as opposed to contractors who add extra hands.",
+      acceptedAnswers: ["consultants", "consultant"],
+      correctDisplay: "Consultants",
+      explanation: "Ch. 4 Lesson 1 (§30.2.1): Consultants are project experts; Contractors add extra hands ('Short-term help should grow long-term skills')."
+    },
+    {
+      id: 185,
+      topic: "ch4-2",
+      type: "id",
+      question: "Identify the phenomenon in Chapter 31 where achieving 100% uptime for months goes unnoticed while SAs are noticed mostly when something breaks.",
+      acceptedAnswers: ["visibility paradox", "sa visibility paradox", "the sa visibility paradox"],
+      correctDisplay: "The SA Visibility Paradox",
+      explanation: "Ch. 4 Lesson 2 (§31.2): Because 100% uptime is invisible, SAs must manage positive visibility deliberately."
+    },
+    {
+      id: 186,
+      topic: "ch4-3",
+      type: "id",
+      question: "Identify the communication technique that uses the formula `I feel [soft emotion] when you [action]`.",
+      acceptedAnswers: ["i statement", "i statements", "i-statement", "i-statements"],
+      correctDisplay: "I Statement",
+      explanation: "Ch. 4 Lesson 3 (§32.1.3.1): I Statements express soft emotion tied to specific actions so listeners don't become defensive."
+    },
+    {
+      id: 187,
+      topic: "ch4-4",
+      type: "id",
+      question: "Identify the four-step decision continuum for acquiring software/systems from ready-made to custom in-house.",
+      acceptedAnswers: ["buy integrate glue build", "buy-integrate-glue-build", "buy versus build", "buy vs build", "buy, integrate, glue, build"],
+      correctDisplay: "Buy–Integrate–Glue–Build (Buy vs. Build Continuum)",
+      explanation: "Ch. 4 Lesson 4 (§33.1.4.3): Buy → Integrate → Glue → Build, judged by total time and money saved over system lifetime."
+    },
+    {
+      id: 188,
+      topic: "ch4-6",
+      type: "id",
+      question: "Identify the nontechnical interviewing technique built on the premise that 'past behavior predicts future behavior.'",
+      acceptedAnswers: ["behavioral interviewing", "behavioral interview", "behavioral"],
+      correctDisplay: "Behavioral Interviewing",
+      explanation: "Ch. 4 Lesson 6 (§35.1.8): Behavioral interviewing asks 'Think of a time when...' on the premise that past behavior predicts future behavior."
+    },
+    {
+      id: 189,
+      topic: "ch4-7",
+      type: "id",
+      question: "Identify the Philippine Labor Code due-process rule (Art. 297; DOLE DO No. 147-15) consisting of a first written notice, opportunity to be heard, and second written notice.",
+      acceptedAnswers: ["twin notice rule", "twin-notice rule", "twin notice"],
+      correctDisplay: "Twin-Notice Rule",
+      explanation: "Ch. 4 Lesson 7: Philippine due process for just-cause termination requires the Twin-Notice Rule."
+    },
+    {
+      id: 190,
+      topic: "ch4-7",
+      type: "id",
+      question: "Identify the stored file hashes maintained regularly with history to detect unauthorized back doors or logic bombs left by a departing SA.",
+      acceptedAnswers: ["checksums", "checksum", "file checksums", "hashes", "file hashes"],
+      correctDisplay: "Checksums (File Hashes)",
+      explanation: "Ch. 4 Lesson 7 (§36.2.2): Regular file checksums (hashes) with stored history detect and date unauthorized file tampering."
     }
   ],
 
